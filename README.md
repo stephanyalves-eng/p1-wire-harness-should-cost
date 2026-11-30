@@ -34,9 +34,36 @@ Connectors are counted in units, not kilograms, so the market analysis reports U
 
 Import duty rates are the reference TEC rates consulted on 2026-11-26 and are applied to imported supplies in the should-cost and TCO. They are kept in [data/reference/import_duty.csv](data/reference/import_duty.csv).
 
+## Case study
+
+**Situation.** A fictional automaker buys USD 43.7 M of wire harnesses and connectors a year (last 12 months of orders) from 60 suppliers, most of them in low-cost plants outside Brazil. Buyers had quotes but no independent cost reference, and contracts priced copper either once a year or every month.
+
+**Approach.** I built a bottom-up should-cost for every part and supplier plant from public data: the LME copper price from the World Bank, labour cost by country and import duties. I calibrated it against what Brazil actually pays for imported harnesses (Comex Stat, USD/kg by origin) and compared it with two years of purchase orders. The purchasing data is synthetic, with three overpriced suppliers hidden in it, so the method could be tested against a known answer.
+
+**What the numbers say.**
+
+| KPI | Result |
+|---|---|
+| Should-cost gap | Paid prices are 4.3% above should-cost overall. Regular suppliers sit a median 3.7% above; four suppliers are 11–16% above. |
+| Potential savings | USD 0.57 M a year from the material-supplier pairs above 10%, 88% of it with the four flagged suppliers |
+| Copper exposure | USD 1.33 M a year for a 10% move in copper (3.1% of spend), 84% of it in harnesses |
+
+- The method found all three planted overpriced suppliers (S023, S003, S027). It also flagged one false positive, S006, a high-wage plant where the model underestimates labour.
+- Prices are driven by the material bill and copper, not by supplier margin. Negotiations should open on those.
+- Price is the wrong sourcing criterion half the time: in 122 of 240 multi-source items, the cheapest price is not the lowest total cost of ownership. Plants outside Mercosur add 26–33% on top of price, against 6–9% for Brazil and Paraguay.
+
+**Recommendation.**
+
+1. **Negotiate with S003 first.** There is a real zone of agreement: aim at should-cost, 13% below today's price. With S027, aim at the walk-away price, 16% below.
+2. **Move volume away from S023 and S006 in stages.** Their alternatives already cost less in TCO than anything they could accept.
+3. **Write the quarterly copper clause into strategic contracts.** Each quarter's price follows the previous quarter's average copper. In the 2016–2026 backtest it gave the best balance: budget drift of 1.7% within the year, and the supplier's margin never went negative.
+4. **Dual-source the single-source strategic items, preferring Mercosur plants.** Import exposure is what separates high-risk from low-risk items.
+
+The one-page memo for the procurement director is [reports/memo.md](reports/memo.md). The dashboard is a Power BI project in [dashboard/powerbi](dashboard/powerbi).
+
 ## Result
 
-*Status: spend baseline, market intelligence, should-cost, supplier gaps, the copper clause, category strategy, TCO and the negotiation playbook. The dashboard and the executive memo come next.*
+*Detailed results, in the order of the analysis. Figures are generated from the database by `python -m src.figures`.*
 
 **Spend baseline (synthetic base, about USD 42 M per year).** Harnesses take 83% of spend; body harnesses alone are 21%. 98 of 300 materials (33%) make up 80% of spend, and single-source items are 20% of materials and 19% of spend. Suppliers belong to Brazilian, Japanese, German, US, Korean and Chinese groups but mostly build in low-cost plants: Brazil 25% of spend, Mexico 16%, Romania 14%, Paraguay 10%, China 10%, Morocco 9%.
 
@@ -93,6 +120,10 @@ A fixed annual price gives the buyer a certain budget and the lowest total cost,
 
 **Negotiation playbook** ([reports/negotiation_playbook.md](reports/negotiation_playbook.md)). For each flagged supplier: position, BATNA (the lowest-TCO alternative for its items), the zone of possible agreement from the supplier's floor (its cost without margin) to the buyer's walk-away (the price at which switching becomes cheaper), an opening offer and the concessions to trade. S003 (German group, plant in Morocco) has a real zone, from 19% to 8% below today's price: aim at should-cost, 13% below. For S027 the alternatives already beat should-cost, so the aim is the walk-away, 16% below. For the two Japanese plants, S023 and S006, there is no zone at all: the alternatives' TCO sits below anything they could accept, so the plan is to move volume in stages and ask for should-cost only to bridge the transition.
 
+**Copper exposure.** With prices following copper through the cost tree, a 10% rise in copper adds USD 1.33 M to a year of spend (3.1%). Harnesses carry 84% of it, and power connectors are the most sensitive per dollar spent (4.0% of their spend). This is the risk the copper clause decides how to share ([src/gap.py](src/gap.py) `copper_exposure`).
+
+**Dashboard** ([dashboard/powerbi](dashboard/powerbi)). A Power BI project (PBIP) with Home, Spend, Market & Copper, Should-cost & Suppliers, Copper Clause and Methodology pages, generated from a model spec, a DAX file and a page spec. Every DAX measure was checked against the Python numbers in Power BI Desktop ([validation log](dashboard/powerbi/validation/VALIDATION_LOG.md)).
+
 Figures are regenerated from the database with `python -m src.figures`, in the colours and type of the Stephany Alves Design System (`src/brand.py`; IBM Plex Sans and Mono, with system fallbacks when they are not installed).
 
 ## Data
@@ -112,6 +143,17 @@ Figures are regenerated from the database with `python -m src.figures`, in the c
 
 ## Limitations
 
+- **The purchasing data is synthetic.** The gaps, savings and supplier names show how the method works, not the performance of real suppliers. The prices were generated with the same cost logic the should-cost uses, so the method is checked against a known answer. That is easier than a real price list.
+- **Some premises are engineering estimates still waiting for a public source.** They are marked **to verify** in [docs/assumptions.md](docs/assumptions.md):
+  - copper grams per family;
+  - labour minutes and hourly rates by country;
+  - copper at 60% of harness mass;
+  - the 20% carrying rate and USD 200 per defect.
+- **The should-cost underestimates high-wage plants.** Labour weighs more there, so small premise errors grow. S006 is flagged for this reason. Japan calibrates 12% off, against 3% for the main origins.
+- **Import prices mix grades.** One NCM code covers simple and complex harnesses, and Comex Stat gives connectors in units with no mass standard. So the calibration is a range check, not a quote, and connectors rest on the cost tree alone.
+- **The clause backtest uses one cost structure, a body harness made in Brazil.** It assumes the supplier buys copper at spot with no hedging. A supplier that hedges carries less risk under a fixed price.
+- **Copper exposure assumes full pass-through at should-cost.** Under a fixed annual price the buyer carries none of it within the year.
+
 ## How to run
 
 ```bash
@@ -122,7 +164,13 @@ nbstripout --install            # once per clone: strips notebook outputs on com
 python -m src.data.download_pinksheet   # loads the copper series into copper_monthly
 python -m src.generate.purchasing   # builds data/processed/purchasing.duckdb
 python -m src.data.download_comexstat   # loads Comex Stat imports into market_monthly
+python -m src.validate              # checks the base before any analysis
+python -m src.figures               # writes reports/figures/*.png
+python -m src.playbook              # writes reports/negotiation_playbook.md
+python -m src.export                # writes the dashboard tables to dashboard/data/*.csv
 ```
+
+The notebooks in [notebooks/](notebooks) read the same database. To open the dashboard, see [dashboard/powerbi/README.md](dashboard/powerbi/README.md).
 
 Before committing:
 
@@ -133,3 +181,7 @@ pytest
 ```
 
 ## How AI was used
+
+- **Claude (Claude Code)** wrote the data extraction, the synthetic generator, the analysis and chart code, the tests, the Power BI generators and the first drafts of the README, the memo and the playbook. It checked every number in the README against the generated tables, and the DAX measures against Python in Power BI Desktop.
+- **I** chose the category and the business question. I approved each download of public data and looked up the reference import duty rates. I made the modelling calls when the first results were off, such as recalibrating the synthetic base and separating supplier headquarters from plant country. I reviewed and merged every change through a pull request.
+- **Judgment calls open to review:** the cost premises marked "to verify", the materiality and outlier thresholds, the supplier risk weights and the Kraljic cut-offs. They were drafted with Claude and are published in [docs/assumptions.md](docs/assumptions.md) and the code, so they can be checked and changed.
