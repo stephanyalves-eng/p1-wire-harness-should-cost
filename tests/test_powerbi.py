@@ -129,10 +129,23 @@ def test_generated_power_query_is_current():
         assert (PBI / "powerquery" / name).read_text(encoding="utf-8") == text, name
 
 
-def test_committed_pbip_matches_a_fresh_build(tmp_path):
+def test_pbip_build_is_complete_and_deterministic(tmp_path):
+    """The PBIP is not committed (the published report is linked instead), so check the build."""
     tmdl = _load("build_tmdl")
-    written = tmdl.build(tmp_path, tmdl.PLACEHOLDER_ROOT)
-    committed = PBI / "pbip"
-    for path in written:
-        rel = path.relative_to(tmp_path)
-        assert (committed / rel).read_bytes() == path.read_bytes(), str(rel)
+    first = tmdl.build(tmp_path / "a", tmdl.PLACEHOLDER_ROOT)
+    second = tmdl.build(tmp_path / "b", tmdl.PLACEHOLDER_ROOT)
+    names = {p.relative_to(tmp_path / "a").as_posix() for p in first}
+    assert names == {p.relative_to(tmp_path / "b").as_posix() for p in second}
+    for rel in names:
+        assert (tmp_path / "a" / rel).read_bytes() == (tmp_path / "b" / rel).read_bytes(), rel
+    expected = {
+        "P1ShouldCost.pbip",
+        "P1ShouldCost.SemanticModel/definition/model.tmdl",
+        "P1ShouldCost.SemanticModel/definition/relationships.tmdl",
+        "P1ShouldCost.Report/definition/report.json",
+        "P1ShouldCost.Report/definition/pages/pages.json",
+    }
+    assert expected <= names
+    prefix = "P1ShouldCost.Report/definition/pages/"
+    pages = {n.split("/")[3] for n in names if n.startswith(prefix)}
+    assert {"home", *(p["id"] for p in PAGES["pages"])} <= pages

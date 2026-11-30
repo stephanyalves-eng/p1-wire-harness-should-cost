@@ -5,8 +5,8 @@
 
 Inputs: model/model_spec.yaml, dax/measures.dax, the generated powerquery/*.pq and the theme.
 Output: P1ShouldCost.pbip, P1ShouldCost.SemanticModel (TMDL) and P1ShouldCost.Report (pages from
-report/pages.yaml, brand theme registered). Nothing is edited by hand. The committed copy in pbip/
-keeps a placeholder DataRoot (set the parameter after opening, or regenerate with --data-root).
+report/pages.yaml, brand theme registered). Nothing is edited by hand. The default output, pbip/,
+is git-ignored: the repository links the published report instead of distributing the file.
 Copied from the SDL standard layout (powerbi-standard-layout); project names changed only.
 """
 

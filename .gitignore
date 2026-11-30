@@ -228,3 +228,6 @@ data/raw/*
 data/processed/*.duckdb
 data/processed/*.duckdb.wal
 data/processed/generator_truth.json
+
+# Power BI project: generated locally by dashboard/powerbi/build_tmdl.py, not distributed
+dashboard/powerbi/pbip/
