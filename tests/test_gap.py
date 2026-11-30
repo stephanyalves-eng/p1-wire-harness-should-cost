@@ -118,3 +118,11 @@ def test_tornado_margin_driver_moves_by_points():
     rates = sc.Rates()
     high = sc.cost_tree(ENGINE, COPPER, 9.0, replace(rates, margin=rates.margin + 0.03))
     assert t.loc["margin", "high"] == pytest.approx(high["ex_works"])
+
+
+def test_copper_exposure_known_answer(con):
+    exp = gap.copper_exposure(con, since=date(2025, 1, 1), move=0.10)
+    # 600 g x 1.05 scrap x USD 10/kg = USD 6.30 of copper per unit; +10% is USD 0.63, carried
+    # through SG&A and margin (1.08 x 1.08), times the 200 units bought.
+    assert exp["exposure_usd"].sum() == pytest.approx(200 * 0.63 * 1.08 * 1.08)
+    assert exp.loc[0, "family"] == "harness_engine"

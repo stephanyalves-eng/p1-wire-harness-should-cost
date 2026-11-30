@@ -106,6 +106,32 @@ def savings_potential(con: duckdb.DuckDBPyConnection, since: date) -> pd.DataFra
     return pairs.sort_values("savings_usd", ascending=False).reset_index(drop=True)
 
 
+def copper_exposure(
+    con: duckdb.DuckDBPyConnection, since: date, move: float = 0.10
+) -> pd.DataFrame:
+    """Change in spend since a date if copper had been `move` higher, by family.
+
+    Prices are assumed to follow copper through the cost tree (full pass-through at should-cost),
+    so the change is the should-cost difference times the quantity bought.
+    """
+    lines = priced_lines(con, "purchase_orders")
+    lines = lines[pd.to_datetime(lines["order_date"]) >= pd.Timestamp(since)].copy()
+    lines["shocked_usd"] = [
+        sc.cost_tree(
+            sc.BY_FAMILY[r.family],
+            r.copper_usd_t * (1 + move),
+            sc.LABOR_USD_H[r.country],
+            copper_g=r.copper_g_per_unit,
+        )["ex_works"]
+        for r in lines.itertuples()
+    ]
+    lines["spend_usd"] = lines["qty"] * lines["unit_price_usd"]
+    lines["exposure_usd"] = lines["qty"] * (lines["shocked_usd"] - lines["should_cost_usd"])
+    out = lines.groupby("family", as_index=False)[["spend_usd", "exposure_usd"]].sum()
+    out["exposure_share"] = out["exposure_usd"] / out["spend_usd"]
+    return out.sort_values("exposure_usd", ascending=False).reset_index(drop=True)
+
+
 def tornado(
     premise: sc.FamilyPremise,
     copper_usd_t: float,
