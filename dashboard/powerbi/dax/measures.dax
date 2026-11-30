@@ -1,0 +1,204 @@
+// P1 Should-cost: DAX measures.
+//
+// Every figure mirrors the Python reference in src/ (gap.py, clause.py, strategy.py); the parity
+// check in dashboard/powerbi/validation/VALIDATION_LOG.md compares them against Python output.
+//
+// Conventions
+//   * Money is in USD. Gaps and shares are fractions; the format string shows percentages.
+//   * "Last 12 months" means the 12 calendar months ending with the month of the last purchase
+//     order (Nov 2025 to Oct 2026 in the current data), the window notebook 04 uses. Those
+//     measures ignore the Month slicer on purpose.
+//
+// Header format: "// MEASURE | name: ... | folder: ... | format: ... | hidden: true"
+
+// MEASURE | name: Last Order Date | folder: Helpers | format: yyyy-mm-dd | hidden: true
+Last Order Date =
+CALCULATE ( MAX ( POLine[Order Date] ), REMOVEFILTERS () )
+
+// MEASURE | name: Window Start | folder: Helpers | format: yyyy-mm-dd | hidden: true
+Window Start =
+EOMONTH ( [Last Order Date], -12 ) + 1
+
+// MEASURE | name: Data Status | folder: Helpers | format: @
+Data Status =
+"Synthetic POs  |  Comex Stat and World Bank data  |  Last order "
+    & FORMAT ( [Last Order Date], "d mmm yyyy" )
+
+// MEASURE | name: Selected Design | folder: Helpers | format: @
+Selected Design =
+SELECTEDVALUE ( ClauseDesign[Design], "All four designs (average)" )
+
+// MEASURE | name: Spend | folder: Spend | format: $#,0
+Spend =
+SUM ( POLine[Spend USD] )
+
+// MEASURE | name: PO Lines | folder: Spend | format: #,0
+PO Lines =
+COUNTROWS ( POLine )
+
+// MEASURE | name: Active Suppliers | folder: Spend | format: #,0
+Active Suppliers =
+DISTINCTCOUNT ( POLine[Supplier Id] )
+
+// MEASURE | name: Materials Bought | folder: Spend | format: #,0
+Materials Bought =
+DISTINCTCOUNT ( POLine[Material Id] )
+
+// MEASURE | name: Class A Spend % | folder: Spend | format: 0.0%
+Class A Spend % =
+DIVIDE ( CALCULATE ( [Spend], Material[ABC Class] = "A" ), [Spend] )
+
+// MEASURE | name: Single-Source Spend % | folder: Spend | format: 0.0%
+Single-Source Spend % =
+DIVIDE ( CALCULATE ( [Spend], Material[Single Source] = TRUE () ), [Spend] )
+
+// MEASURE | name: Should Spend | folder: Should-cost | format: $#,0
+Should Spend =
+SUM ( POLine[Should Spend USD] )
+
+// MEASURE | name: Gap USD | folder: Should-cost | format: $#,0
+Gap USD =
+[Spend] - [Should Spend]
+
+// Spend-weighted gap: paid over should-cost, minus one (src/gap.py supplier_gaps).
+// MEASURE | name: Gap % | folder: Should-cost | format: +0.0%;-0.0%;0.0%
+Gap % =
+DIVIDE ( [Spend], [Should Spend] ) - 1
+
+// Last 12 months of spend above should-cost, for material-supplier pairs whose gap is above the
+// 10% materiality bar (src/gap.py savings_potential).
+// MEASURE | name: Savings Potential | folder: Should-cost | format: $#,0
+Savings Potential =
+VAR Since = [Window Start]
+VAR Pairs =
+    CALCULATETABLE (
+        SUMMARIZE ( POLine, POLine[Material Id], POLine[Supplier Id] ),
+        REMOVEFILTERS ( 'Date' ),
+        POLine[Order Date] >= Since
+    )
+VAR Priced =
+    ADDCOLUMNS (
+        Pairs,
+        "@spend",
+            CALCULATE (
+                SUM ( POLine[Spend USD] ),
+                REMOVEFILTERS ( 'Date' ),
+                POLine[Order Date] >= Since
+            ),
+        "@should",
+            CALCULATE (
+                SUM ( POLine[Should Spend USD] ),
+                REMOVEFILTERS ( 'Date' ),
+                POLine[Order Date] >= Since
+            )
+    )
+RETURN
+    SUMX ( FILTER ( Priced, DIVIDE ( [@spend], [@should] ) - 1 > 0.10 ), [@spend] - [@should] )
+
+// MEASURE | name: Flagged Suppliers | folder: Should-cost | format: #,0
+Flagged Suppliers =
+CALCULATE ( COUNTROWS ( Supplier ), Supplier[Flagged] = TRUE () )
+
+// MEASURE | name: Savings on Flagged % | folder: Should-cost | format: 0%
+Savings on Flagged % =
+DIVIDE ( CALCULATE ( [Savings Potential], Supplier[Flagged] = TRUE () ), [Savings Potential] )
+
+// MEASURE | name: Avg TCO Uplift | folder: Should-cost | format: +0.0%;-0.0%;0.0%
+Avg TCO Uplift =
+AVERAGE ( Supplier[TCO Uplift] )
+
+// MEASURE | name: Avg Risk Score | folder: Should-cost | format: 0.0
+Avg Risk Score =
+AVERAGE ( Supplier[Risk Score] )
+
+// MEASURE | name: Import FOB USD | folder: Market | format: $#,0
+Import FOB USD =
+SUM ( Market[FOB USD] )
+
+// MEASURE | name: Import kg | folder: Market | format: #,0
+Import kg =
+SUM ( Market[Net kg] )
+
+// Implied import price: FOB value over net mass (sql/views.sql v_market_implied).
+// MEASURE | name: Implied USD per kg | folder: Market | format: $#,0.00
+Implied USD per kg =
+DIVIDE ( [Import FOB USD], [Import kg] )
+
+// MEASURE | name: Avg HHI | folder: Market | format: #,0
+Avg HHI =
+AVERAGE ( MarketHHI[HHI] )
+
+// Origin concentration in the latest year with data, averaged over the NCMs in the selection.
+// MEASURE | name: Latest HHI | folder: Market | format: #,0
+Latest HHI =
+VAR LastYear = CALCULATE ( MAX ( MarketHHI[Year] ), REMOVEFILTERS ( MarketHHI[Year] ) )
+RETURN
+    CALCULATE ( AVERAGE ( MarketHHI[HHI] ), MarketHHI[Year] = LastYear )
+
+// MEASURE | name: Top Origin | folder: Market | format: @
+Top Origin =
+VAR LastYear = CALCULATE ( MAX ( MarketHHI[Year] ), REMOVEFILTERS ( MarketHHI[Year] ) )
+RETURN
+    CALCULATE ( SELECTEDVALUE ( MarketHHI[Top Country], "several" ), MarketHHI[Year] = LastYear )
+
+// MEASURE | name: Top Origin Share | folder: Market | format: 0.0%
+Top Origin Share =
+VAR LastYear = CALCULATE ( MAX ( MarketHHI[Year] ), REMOVEFILTERS ( MarketHHI[Year] ) )
+RETURN
+    CALCULATE ( AVERAGE ( MarketHHI[Top Share] ), MarketHHI[Year] = LastYear )
+
+// MEASURE | name: Copper USD per t | folder: Market | format: $#,0
+Copper USD per t =
+AVERAGE ( Copper[Copper USD t] )
+
+// MEASURE | name: Copper Latest | folder: Market | format: $#,0
+Copper Latest =
+VAR LastMonth = CALCULATE ( MAX ( Copper[Month] ), ALLSELECTED ( 'Date' ) )
+RETURN
+    CALCULATE ( AVERAGE ( Copper[Copper USD t] ), REMOVEFILTERS ( 'Date' ), Copper[Month] = LastMonth )
+
+// MEASURE | name: Copper 12M Change % | folder: Market | format: +0.0%;-0.0%;0.0%
+Copper 12M Change % =
+VAR LastMonth = CALCULATE ( MAX ( Copper[Month] ), ALLSELECTED ( 'Date' ) )
+VAR YearAgo =
+    CALCULATE (
+        AVERAGE ( Copper[Copper USD t] ),
+        REMOVEFILTERS ( 'Date' ),
+        Copper[Month] = EDATE ( LastMonth, -12 )
+    )
+RETURN
+    DIVIDE ( [Copper Latest], YearAgo ) - 1
+
+// MEASURE | name: Clause Price | folder: Clause | format: $#,0.00
+Clause Price =
+AVERAGE ( ClausePrice[Price USD] )
+
+// MEASURE | name: Clause Supplier Margin | folder: Clause | format: 0.0%
+Clause Supplier Margin =
+AVERAGE ( ClausePrice[Supplier Margin] )
+
+// Backtest metrics (src/clause.py backtest), one row per design: averages when several designs
+// are in the selection.
+// MEASURE | name: Budget Deviation | folder: Clause | format: 0.00%
+Budget Deviation =
+AVERAGE ( ClauseDesign[Budget Deviation] )
+
+// MEASURE | name: Max Monthly Jump | folder: Clause | format: 0.0%
+Max Monthly Jump =
+AVERAGE ( ClauseDesign[Max Jump] )
+
+// MEASURE | name: Price Changes | folder: Clause | format: #,0
+Price Changes =
+AVERAGE ( ClauseDesign[Price Changes] )
+
+// MEASURE | name: Paid vs Monthly | folder: Clause | format: +0.00%;-0.00%;0.00%
+Paid vs Monthly =
+AVERAGE ( ClauseDesign[Paid vs Monthly] )
+
+// MEASURE | name: Margin SD | folder: Clause | format: 0.00%
+Margin SD =
+AVERAGE ( ClauseDesign[Margin SD] )
+
+// MEASURE | name: Margin Min | folder: Clause | format: +0.0%;-0.0%;0.0%
+Margin Min =
+AVERAGE ( ClauseDesign[Margin Min] )

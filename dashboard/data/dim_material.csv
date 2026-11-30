@@ -1,0 +1,301 @@
+material_id,description,family,ncm,unit_of_measure,copper_g_per_unit,single_source,abc_class,supply_risk,quadrant,suppliers
+M001,harness engine variant 01,harness_engine,85443000,unit,481.7,True,A,0.6704345724,Strategic,1
+M002,harness engine variant 02,harness_engine,85443000,unit,551.9,False,B,0.5655110636,Bottleneck,2
+M003,harness engine variant 03,harness_engine,85443000,unit,754.4,False,A,0.5059164471,Strategic,3
+M004,harness engine variant 04,harness_engine,85443000,unit,430.7,False,B,0.3970674492,Non-critical,3
+M005,harness engine variant 05,harness_engine,85443000,unit,604.6,False,A,0.4662196716,Leverage,3
+M006,harness engine variant 06,harness_engine,85443000,unit,531.6,False,C,0.6149095981,Bottleneck,2
+M007,harness engine variant 07,harness_engine,85443000,unit,552.8,False,A,0.4995184806,Leverage,3
+M008,harness engine variant 08,harness_engine,85443000,unit,770.9,True,B,0.3787679057,Non-critical,1
+M009,harness engine variant 09,harness_engine,85443000,unit,686.4,False,A,0.4256086381,Leverage,2
+M010,harness engine variant 10,harness_engine,85443000,unit,838.2,True,B,0.6565456835,Bottleneck,1
+M011,harness engine variant 11,harness_engine,85443000,unit,577.3,False,A,0.447377378,Leverage,2
+M012,harness engine variant 12,harness_engine,85443000,unit,504.2,False,B,0.5646480265,Bottleneck,2
+M013,harness engine variant 13,harness_engine,85443000,unit,567.3,False,A,0.5154879315,Strategic,3
+M014,harness engine variant 14,harness_engine,85443000,unit,637.5,False,A,0.4824632178,Leverage,3
+M015,harness engine variant 15,harness_engine,85443000,unit,627.1,True,B,0.7315456835,Bottleneck,1
+M016,harness engine variant 16,harness_engine,85443000,unit,457.5,False,A,0.5493488184,Strategic,2
+M017,harness engine variant 17,harness_engine,85443000,unit,613.7,False,A,0.4400802044,Leverage,2
+M018,harness engine variant 18,harness_engine,85443000,unit,635.2,False,A,0.542509623,Strategic,2
+M019,harness engine variant 19,harness_engine,85443000,unit,1125.9,True,A,0.7065456835,Strategic,1
+M020,harness engine variant 20,harness_engine,85443000,unit,959.2,True,B,0.7648790168,Bottleneck,1
+M021,harness engine variant 21,harness_engine,85443000,unit,484.7,False,B,0.4589495219,Non-critical,3
+M022,harness engine variant 22,harness_engine,85443000,unit,558.4,False,A,0.6197347382,Strategic,2
+M023,harness engine variant 23,harness_engine,85443000,unit,416.2,False,B,0.5890209831,Bottleneck,3
+M024,harness engine variant 24,harness_engine,85443000,unit,517.6,False,A,0.5965797335,Strategic,3
+M025,harness engine variant 25,harness_engine,85443000,unit,649.3,True,A,0.3509901279,Leverage,1
+M026,harness body variant 01,harness_body,85443000,unit,1353,True,A,0.7148790168,Strategic,1
+M027,harness body variant 02,harness_body,85443000,unit,775.8,False,A,0.3209468754,Leverage,2
+M028,harness body variant 03,harness_body,85443000,unit,1513.1,True,A,0.3398790168,Leverage,1
+M029,harness body variant 04,harness_body,85443000,unit,1344.4,False,A,0.53349295,Strategic,3
+M030,harness body variant 05,harness_body,85443000,unit,909.1,False,A,0.5531857606,Strategic,2
+M031,harness body variant 06,harness_body,85443000,unit,1066.6,False,A,0.4048275934,Leverage,2
+M032,harness body variant 07,harness_body,85443000,unit,1281.8,False,A,0.3884185568,Leverage,2
+M033,harness body variant 08,harness_body,85443000,unit,1215.8,False,A,0.4942101969,Leverage,2
+M034,harness body variant 09,harness_body,85443000,unit,1115.5,False,A,0.3000228502,Leverage,2
+M035,harness body variant 10,harness_body,85443000,unit,1169.4,False,A,0.4481831443,Leverage,3
+M036,harness body variant 11,harness_body,85443000,unit,1126.7,False,A,0.3208424739,Leverage,3
+M037,harness body variant 12,harness_body,85443000,unit,1246.7,False,A,0.4120476964,Leverage,3
+M038,harness body variant 13,harness_body,85443000,unit,1733.6,True,B,0.6815456835,Bottleneck,1
+M039,harness body variant 14,harness_body,85443000,unit,631.7,False,C,0.4408151576,Non-critical,3
+M040,harness body variant 15,harness_body,85443000,unit,1131,False,A,0.4059672403,Leverage,3
+M041,harness body variant 16,harness_body,85443000,unit,1254.1,False,A,0.4033964478,Leverage,2
+M042,harness body variant 17,harness_body,85443000,unit,1292.2,True,A,0.7593234612,Strategic,1
+M043,harness body variant 18,harness_body,85443000,unit,1093.5,True,A,0.6732123501,Strategic,1
+M044,harness body variant 19,harness_body,85443000,unit,773.5,True,A,0.3926567946,Leverage,1
+M045,harness body variant 20,harness_body,85443000,unit,1302.5,False,A,0.5135854059,Strategic,3
+M046,harness body variant 21,harness_body,85443000,unit,1848.1,False,A,0.420576742,Leverage,3
+M047,harness body variant 22,harness_body,85443000,unit,817.8,False,A,0.3446616239,Leverage,3
+M048,harness body variant 23,harness_body,85443000,unit,1489.3,False,A,0.5439133397,Strategic,3
+M049,harness body variant 24,harness_body,85443000,unit,1105.4,True,A,0.7815456835,Strategic,1
+M050,harness body variant 25,harness_body,85443000,unit,1181.7,False,A,0.3365662605,Leverage,3
+M051,harness body variant 26,harness_body,85443000,unit,922.3,False,A,0.6098949424,Strategic,2
+M052,harness body variant 27,harness_body,85443000,unit,1103.7,False,B,0.3503430736,Non-critical,3
+M053,harness body variant 28,harness_body,85443000,unit,1660.9,False,A,0.577368245,Strategic,3
+M054,harness body variant 29,harness_body,85443000,unit,1388.2,False,B,0.4274880505,Non-critical,3
+M055,harness body variant 30,harness_body,85443000,unit,1850.4,False,A,0.5675245711,Strategic,3
+M056,harness instrument panel variant 01,harness_instrument_panel,85443000,unit,1254.7,False,A,0.2989466192,Leverage,3
+M057,harness instrument panel variant 02,harness_instrument_panel,85443000,unit,1115,False,A,0.4560012457,Leverage,3
+M058,harness instrument panel variant 03,harness_instrument_panel,85443000,unit,1110.8,True,A,0.3398790168,Leverage,1
+M059,harness instrument panel variant 04,harness_instrument_panel,85443000,unit,1033.7,False,A,0.6350306168,Strategic,2
+M060,harness instrument panel variant 05,harness_instrument_panel,85443000,unit,1610.5,True,A,0.3509901279,Leverage,1
+M061,harness instrument panel variant 06,harness_instrument_panel,85443000,unit,855,False,A,0.5248980629,Strategic,3
+M062,harness instrument panel variant 07,harness_instrument_panel,85443000,unit,545.4,False,C,0.2199044054,Non-critical,3
+M063,harness instrument panel variant 08,harness_instrument_panel,85443000,unit,1344.1,True,B,0.7148790168,Bottleneck,1
+M064,harness instrument panel variant 09,harness_instrument_panel,85443000,unit,802.7,False,A,0.5662709862,Strategic,3
+M065,harness instrument panel variant 10,harness_instrument_panel,85443000,unit,924.6,False,A,0.5124484318,Strategic,3
+M066,harness instrument panel variant 11,harness_instrument_panel,85443000,unit,1248.6,False,A,0.2926088584,Leverage,3
+M067,harness instrument panel variant 12,harness_instrument_panel,85443000,unit,602.9,False,A,0.5724443638,Strategic,3
+M068,harness instrument panel variant 13,harness_instrument_panel,85443000,unit,658.2,False,A,0.2833569611,Leverage,3
+M069,harness instrument panel variant 14,harness_instrument_panel,85443000,unit,603.1,False,A,0.3782181352,Leverage,3
+M070,harness instrument panel variant 15,harness_instrument_panel,85443000,unit,737.9,False,A,0.4278922957,Leverage,3
+M071,harness instrument panel variant 16,harness_instrument_panel,85443000,unit,1004.6,True,B,0.7648790168,Bottleneck,1
+M072,harness instrument panel variant 17,harness_instrument_panel,85443000,unit,1026,False,A,0.5988555108,Strategic,2
+M073,harness instrument panel variant 18,harness_instrument_panel,85443000,unit,964.4,False,B,0.5721652872,Bottleneck,2
+M074,harness instrument panel variant 19,harness_instrument_panel,85443000,unit,632.2,False,B,0.5163344297,Bottleneck,3
+M075,harness instrument panel variant 20,harness_instrument_panel,85443000,unit,505.2,False,A,0.6408389894,Strategic,2
+M076,harness instrument panel variant 21,harness_instrument_panel,85443000,unit,912.3,False,A,0.3628769569,Leverage,3
+M077,harness instrument panel variant 22,harness_instrument_panel,85443000,unit,799.9,True,A,0.7426567946,Strategic,1
+M078,harness instrument panel variant 23,harness_instrument_panel,85443000,unit,1009.5,False,A,0.6046511449,Strategic,2
+M079,harness instrument panel variant 24,harness_instrument_panel,85443000,unit,1072.6,False,A,0.3853525355,Leverage,3
+M080,harness instrument panel variant 25,harness_instrument_panel,85443000,unit,931.6,True,A,0.6704345724,Strategic,1
+M081,harness door variant 01,harness_door,85443000,unit,229.5,False,B,0.3020022543,Non-critical,3
+M082,harness door variant 02,harness_door,85443000,unit,172.8,True,B,0.4037679057,Non-critical,1
+M083,harness door variant 03,harness_door,85443000,unit,326.4,False,A,0.4381234957,Leverage,3
+M084,harness door variant 04,harness_door,85443000,unit,230.1,True,A,0.3676567946,Leverage,1
+M085,harness door variant 05,harness_door,85443000,unit,330.3,False,B,0.5166570441,Bottleneck,3
+M086,harness door variant 06,harness_door,85443000,unit,275.1,False,A,0.577614735,Strategic,2
+M087,harness door variant 07,harness_door,85443000,unit,241.9,True,A,0.3676567946,Leverage,1
+M088,harness door variant 08,harness_door,85443000,unit,272.8,True,A,0.7093234612,Strategic,1
+M089,harness door variant 09,harness_door,85443000,unit,407.2,True,A,0.6787679057,Strategic,1
+M090,harness door variant 10,harness_door,85443000,unit,420.2,False,A,0.5718938523,Strategic,2
+M091,harness door variant 11,harness_door,85443000,unit,254.4,False,A,0.3708367832,Leverage,3
+M092,harness door variant 12,harness_door,85443000,unit,260.2,False,A,0.241148137,Leverage,3
+M093,harness door variant 13,harness_door,85443000,unit,327.2,False,A,0.4311240883,Leverage,2
+M094,harness door variant 14,harness_door,85443000,unit,202.4,False,A,0.6136577318,Strategic,2
+M095,harness door variant 15,harness_door,85443000,unit,271.7,False,A,0.2510133167,Leverage,2
+M096,harness door variant 16,harness_door,85443000,unit,248.4,False,B,0.3869888061,Non-critical,2
+M097,harness door variant 17,harness_door,85443000,unit,270.4,True,A,0.687101239,Strategic,1
+M098,harness door variant 18,harness_door,85443000,unit,203,False,C,0.3842693832,Non-critical,2
+M099,harness door variant 19,harness_door,85443000,unit,168,True,B,0.7815456835,Bottleneck,1
+M100,harness door variant 20,harness_door,85443000,unit,148.9,True,A,0.7648790168,Strategic,1
+M101,harness door variant 21,harness_door,85443000,unit,189.1,False,A,0.4930982019,Leverage,3
+M102,harness door variant 22,harness_door,85443000,unit,222.9,False,A,0.2654106124,Leverage,3
+M103,harness door variant 23,harness_door,85443000,unit,232.3,False,A,0.4583094692,Leverage,3
+M104,harness door variant 24,harness_door,85443000,unit,405.8,False,A,0.5342980954,Strategic,2
+M105,harness door variant 25,harness_door,85443000,unit,329.6,True,A,0.3676567946,Leverage,1
+M106,harness hv battery variant 01,harness_hv_battery,85443000,unit,5259.3,False,A,0.5850139955,Strategic,3
+M107,harness hv battery variant 02,harness_hv_battery,85443000,unit,2746.2,False,A,0.357323816,Leverage,3
+M108,harness hv battery variant 03,harness_hv_battery,85443000,unit,2803.4,False,C,0.2477959184,Non-critical,2
+M109,harness hv battery variant 04,harness_hv_battery,85443000,unit,4887.6,False,A,0.5953842806,Strategic,2
+M110,harness hv battery variant 05,harness_hv_battery,85443000,unit,3336.5,False,A,0.3585697971,Leverage,2
+M111,harness hv battery variant 06,harness_hv_battery,85443000,unit,4971.5,False,A,0.4345339921,Leverage,3
+M112,harness hv battery variant 07,harness_hv_battery,85443000,unit,3133.4,False,A,0.5700314743,Strategic,2
+M113,harness hv battery variant 08,harness_hv_battery,85443000,unit,5035.6,False,A,0.5393376557,Strategic,3
+M114,harness hv battery variant 09,harness_hv_battery,85443000,unit,3617,False,A,0.567641457,Strategic,2
+M115,harness hv battery variant 10,harness_hv_battery,85443000,unit,3733.4,False,A,0.4538728949,Leverage,2
+M116,harness hv battery variant 11,harness_hv_battery,85443000,unit,5175.5,False,A,0.5749032499,Strategic,3
+M117,harness hv battery variant 12,harness_hv_battery,85443000,unit,3197.3,False,A,0.3942154574,Leverage,3
+M118,harness hv battery variant 13,harness_hv_battery,85443000,unit,2766.2,False,A,0.5570832458,Strategic,3
+M119,harness hv battery variant 14,harness_hv_battery,85443000,unit,3128.7,False,A,0.3903894064,Leverage,3
+M120,harness hv battery variant 15,harness_hv_battery,85443000,unit,3919,False,A,0.3642313025,Leverage,3
+M121,connector signal variant 01,connector_signal,85366990,unit,3,False,B,0.6003164645,Bottleneck,2
+M122,connector signal variant 02,connector_signal,85366990,unit,2.5,False,B,0.1907154961,Non-critical,3
+M123,connector signal variant 03,connector_signal,85366990,unit,3.8,True,C,0.33394048,Non-critical,1
+M124,connector signal variant 04,connector_signal,85366990,unit,3.6,False,B,0.7384045845,Bottleneck,2
+M125,connector signal variant 05,connector_signal,85366990,unit,2.9,False,C,0.1942425808,Non-critical,3
+M126,connector signal variant 06,connector_signal,85366990,unit,2.5,False,C,0.2409293146,Non-critical,3
+M127,connector signal variant 07,connector_signal,85366990,unit,3.4,False,C,0.604372687,Bottleneck,2
+M128,connector signal variant 08,connector_signal,85366990,unit,3.1,True,C,0.6617182578,Bottleneck,1
+M129,connector signal variant 09,connector_signal,85366990,unit,2.1,False,C,0.2719298337,Non-critical,3
+M130,connector signal variant 10,connector_signal,85366990,unit,2.9,False,B,0.4546006922,Non-critical,3
+M131,connector signal variant 11,connector_signal,85366990,unit,3.2,False,C,0.2708721458,Non-critical,3
+M132,connector signal variant 12,connector_signal,85366990,unit,2.4,False,B,0.1945800262,Non-critical,3
+M133,connector signal variant 13,connector_signal,85366990,unit,3.1,False,A,0.5112571646,Strategic,2
+M134,connector signal variant 14,connector_signal,85366990,unit,2.1,False,C,0.2257815958,Non-critical,2
+M135,connector signal variant 15,connector_signal,85366990,unit,4.2,False,B,0.4468780752,Non-critical,3
+M136,connector signal variant 16,connector_signal,85366990,unit,4.1,True,B,0.33394048,Non-critical,1
+M137,connector signal variant 17,connector_signal,85366990,unit,2.8,False,C,0.524204212,Bottleneck,2
+M138,connector signal variant 18,connector_signal,85366990,unit,3.3,False,B,0.3983680333,Non-critical,3
+M139,connector signal variant 19,connector_signal,85366990,unit,1.6,False,C,0.5080359475,Bottleneck,2
+M140,connector signal variant 20,connector_signal,85366990,unit,2.2,False,C,0.59745898,Bottleneck,2
+M141,connector signal variant 21,connector_signal,85366990,unit,2.8,True,B,0.7644960356,Bottleneck,1
+M142,connector signal variant 22,connector_signal,85366990,unit,2.3,False,C,0.4055162756,Non-critical,2
+M143,connector signal variant 23,connector_signal,85366990,unit,3.6,False,C,0.5002231448,Bottleneck,3
+M144,connector signal variant 24,connector_signal,85366990,unit,4.9,False,C,0.5060041623,Bottleneck,3
+M145,connector signal variant 25,connector_signal,85366990,unit,2.2,False,B,0.2470136023,Non-critical,3
+M146,connector signal variant 26,connector_signal,85366990,unit,2.4,True,C,0.3478293689,Non-critical,1
+M147,connector signal variant 27,connector_signal,85366990,unit,3.2,False,B,0.219839776,Non-critical,2
+M148,connector signal variant 28,connector_signal,85366990,unit,4.5,False,C,0.4026538006,Non-critical,3
+M149,connector signal variant 29,connector_signal,85366990,unit,2.2,False,C,0.7027505267,Bottleneck,2
+M150,connector signal variant 30,connector_signal,85366990,unit,3.2,False,C,0.5504971383,Bottleneck,2
+M151,connector signal variant 31,connector_signal,85366990,unit,4.7,False,C,0.4113064919,Non-critical,3
+M152,connector signal variant 32,connector_signal,85366990,unit,2,True,C,0.33394048,Non-critical,1
+M153,connector signal variant 33,connector_signal,85366990,unit,2.2,False,C,0.3389772678,Non-critical,2
+M154,connector signal variant 34,connector_signal,85366990,unit,2.7,False,C,0.3587042882,Non-critical,2
+M155,connector signal variant 35,connector_signal,85366990,unit,2.6,False,C,0.2750829474,Non-critical,3
+M156,connector signal variant 36,connector_signal,85366990,unit,3.7,False,C,0.5039433711,Bottleneck,3
+M157,connector signal variant 37,connector_signal,85366990,unit,3.2,False,C,0.2764524038,Non-critical,3
+M158,connector signal variant 38,connector_signal,85366990,unit,1.9,False,C,0.3305721529,Non-critical,3
+M159,connector signal variant 39,connector_signal,85366990,unit,3.4,False,C,0.6063297425,Bottleneck,2
+M160,connector signal variant 40,connector_signal,85366990,unit,2.6,False,B,0.3307533879,Non-critical,2
+M161,connector signal variant 41,connector_signal,85366990,unit,4.1,True,B,0.3644960356,Non-critical,1
+M162,connector signal variant 42,connector_signal,85366990,unit,2.6,False,C,0.4077188814,Non-critical,3
+M163,connector signal variant 43,connector_signal,85366990,unit,2.6,True,B,0.3367182578,Non-critical,1
+M164,connector signal variant 44,connector_signal,85366990,unit,3.4,False,C,0.3291799059,Non-critical,3
+M165,connector signal variant 45,connector_signal,85366990,unit,3.6,True,B,0.3478293689,Non-critical,1
+M166,connector signal variant 46,connector_signal,85366990,unit,3.4,False,C,0.5119969107,Bottleneck,3
+M167,connector signal variant 47,connector_signal,85366990,unit,2,False,C,0.4770717088,Non-critical,3
+M168,connector signal variant 48,connector_signal,85366990,unit,3.4,False,A,0.3974482136,Leverage,2
+M169,connector signal variant 49,connector_signal,85366990,unit,2.3,True,C,0.6700515911,Bottleneck,1
+M170,connector signal variant 50,connector_signal,85366990,unit,3.2,False,C,0.2145579031,Non-critical,2
+M171,connector signal variant 51,connector_signal,85366990,unit,2.1,False,C,0.4342803656,Non-critical,3
+M172,connector signal variant 52,connector_signal,85366990,unit,3.4,False,B,0.5989769035,Bottleneck,2
+M173,connector signal variant 53,connector_signal,85366990,unit,2.5,False,C,0.3976130856,Non-critical,3
+M174,connector signal variant 54,connector_signal,85366990,unit,2.2,False,B,0.4629729881,Non-critical,3
+M175,connector signal variant 55,connector_signal,85366990,unit,3.6,False,B,0.4569381041,Non-critical,3
+M176,connector signal variant 56,connector_signal,85366990,unit,3.2,False,B,0.3216103468,Non-critical,2
+M177,connector signal variant 57,connector_signal,85366990,unit,2.6,False,B,0.2143589015,Non-critical,3
+M178,connector signal variant 58,connector_signal,85366990,unit,4.3,False,B,0.3457508251,Non-critical,2
+M179,connector signal variant 59,connector_signal,85366990,unit,2.7,False,C,0.3233802534,Non-critical,2
+M180,connector signal variant 60,connector_signal,85366990,unit,3,False,B,0.370126764,Non-critical,2
+M181,connector signal variant 61,connector_signal,85366990,unit,3.2,False,B,0.5321397808,Bottleneck,3
+M182,connector signal variant 62,connector_signal,85366990,unit,2.6,False,C,0.2290767888,Non-critical,3
+M183,connector signal variant 63,connector_signal,85366990,unit,3.4,False,C,0.3558944717,Non-critical,3
+M184,connector signal variant 64,connector_signal,85366990,unit,2.6,True,C,0.3811627022,Non-critical,1
+M185,connector signal variant 65,connector_signal,85366990,unit,2.7,False,C,0.2226279957,Non-critical,2
+M186,connector signal variant 66,connector_signal,85366990,unit,4.2,True,A,0.7144960356,Strategic,1
+M187,connector signal variant 67,connector_signal,85366990,unit,2.3,True,C,0.7506071467,Bottleneck,1
+M188,connector signal variant 68,connector_signal,85366990,unit,1.6,False,C,0.3203436223,Non-critical,2
+M189,connector signal variant 69,connector_signal,85366990,unit,4.5,False,C,0.2228059883,Non-critical,2
+M190,connector signal variant 70,connector_signal,85366990,unit,5.7,False,C,0.4285257626,Non-critical,3
+M191,connector signal variant 71,connector_signal,85366990,unit,2.7,False,B,0.5850392603,Bottleneck,2
+M192,connector signal variant 72,connector_signal,85366990,unit,1.8,True,C,0.33394048,Non-critical,1
+M193,connector signal variant 73,connector_signal,85366990,unit,2.8,False,B,0.5003444274,Bottleneck,3
+M194,connector signal variant 74,connector_signal,85366990,unit,2.8,True,B,0.6617182578,Bottleneck,1
+M195,connector signal variant 75,connector_signal,85366990,unit,2.9,False,C,0.2109596719,Non-critical,2
+M196,connector signal variant 76,connector_signal,85366990,unit,2.3,False,C,0.4293991541,Non-critical,2
+M197,connector signal variant 77,connector_signal,85366990,unit,3.5,False,B,0.5196565655,Bottleneck,3
+M198,connector signal variant 78,connector_signal,85366990,unit,3.4,False,C,0.5901068176,Bottleneck,2
+M199,connector signal variant 79,connector_signal,85366990,unit,2.1,False,C,0.5208124468,Bottleneck,3
+M200,connector signal variant 80,connector_signal,85366990,unit,3.6,False,C,0.4113513498,Non-critical,3
+M201,connector signal variant 81,connector_signal,85366990,unit,5,False,B,0.2421315564,Non-critical,2
+M202,connector signal variant 82,connector_signal,85366990,unit,3.1,False,C,0.2184783313,Non-critical,3
+M203,connector signal variant 83,connector_signal,85366990,unit,2.8,False,C,0.3794713847,Non-critical,3
+M204,connector signal variant 84,connector_signal,85366990,unit,2.9,False,C,0.5441220865,Bottleneck,3
+M205,connector signal variant 85,connector_signal,85366990,unit,3.5,False,C,0.3459021614,Non-critical,2
+M206,connector signal variant 86,connector_signal,85366990,unit,1.9,True,C,0.6700515911,Bottleneck,1
+M207,connector signal variant 87,connector_signal,85366990,unit,3.1,True,C,0.6617182578,Bottleneck,1
+M208,connector signal variant 88,connector_signal,85366990,unit,2.7,False,C,0.2479839365,Non-critical,2
+M209,connector signal variant 89,connector_signal,85366990,unit,4.8,False,A,0.3182109902,Leverage,3
+M210,connector signal variant 90,connector_signal,85366990,unit,2.9,False,B,0.3837477316,Non-critical,3
+M211,connector power variant 01,connector_power,85366990,unit,18.9,False,C,0.4949221337,Non-critical,2
+M212,connector power variant 02,connector_power,85366990,unit,22.7,False,C,0.3355229877,Non-critical,3
+M213,connector power variant 03,connector_power,85366990,unit,20.7,False,C,0.3448866534,Non-critical,2
+M214,connector power variant 04,connector_power,85366990,unit,20,False,B,0.3291146245,Non-critical,2
+M215,connector power variant 05,connector_power,85366990,unit,23,True,B,0.3228293689,Non-critical,1
+M216,connector power variant 06,connector_power,85366990,unit,35.7,False,B,0.4110564325,Non-critical,2
+M217,connector power variant 07,connector_power,85366990,unit,39.6,False,C,0.4004054463,Non-critical,3
+M218,connector power variant 08,connector_power,85366990,unit,23,False,C,0.1919336045,Non-critical,3
+M219,connector power variant 09,connector_power,85366990,unit,40.3,True,B,0.3478293689,Non-critical,1
+M220,connector power variant 10,connector_power,85366990,unit,25.2,False,C,0.4022377142,Non-critical,3
+M221,connector power variant 11,connector_power,85366990,unit,38.8,False,B,0.4425232506,Non-critical,3
+M222,connector power variant 12,connector_power,85366990,unit,24.4,False,B,0.3584683275,Non-critical,2
+M223,connector power variant 13,connector_power,85366990,unit,25.8,False,B,0.3471368882,Non-critical,2
+M224,connector power variant 14,connector_power,85366990,unit,27.4,False,B,0.235962095,Non-critical,2
+M225,connector power variant 15,connector_power,85366990,unit,55.3,False,B,0.2267600823,Non-critical,2
+M226,connector power variant 16,connector_power,85366990,unit,30.9,True,B,0.3450515911,Non-critical,1
+M227,connector power variant 17,connector_power,85366990,unit,20.9,False,C,0.1786768889,Non-critical,3
+M228,connector power variant 18,connector_power,85366990,unit,31.9,False,B,0.6728394904,Bottleneck,2
+M229,connector power variant 19,connector_power,85366990,unit,22.8,False,C,0.4442886763,Non-critical,3
+M230,connector power variant 20,connector_power,85366990,unit,22.1,False,C,0.5829542818,Bottleneck,2
+M231,connector power variant 21,connector_power,85366990,unit,31.4,False,B,0.2859646843,Non-critical,3
+M232,connector power variant 22,connector_power,85366990,unit,25.2,False,B,0.4765737677,Non-critical,2
+M233,connector power variant 23,connector_power,85366990,unit,26.8,False,C,0.379159161,Non-critical,2
+M234,connector power variant 24,connector_power,85366990,unit,25.1,True,B,0.7144960356,Bottleneck,1
+M235,connector power variant 25,connector_power,85366990,unit,27.2,False,B,0.3268317043,Non-critical,2
+M236,connector power variant 26,connector_power,85366990,unit,27.8,True,B,0.3478293689,Non-critical,1
+M237,connector power variant 27,connector_power,85366990,unit,15.4,False,C,0.5369878007,Bottleneck,2
+M238,connector power variant 28,connector_power,85366990,unit,29.5,True,B,0.6617182578,Bottleneck,1
+M239,connector power variant 29,connector_power,85366990,unit,19.6,False,B,0.3951687588,Non-critical,3
+M240,connector power variant 30,connector_power,85366990,unit,17.4,True,C,0.33394048,Non-critical,1
+M241,connector power variant 31,connector_power,85366990,unit,24.6,False,B,0.5091694059,Bottleneck,3
+M242,connector power variant 32,connector_power,85366990,unit,25.5,False,C,0.5886423702,Bottleneck,2
+M243,connector power variant 33,connector_power,85366990,unit,21,False,C,0.1935079631,Non-critical,3
+M244,connector power variant 34,connector_power,85366990,unit,30.8,True,B,0.3422738134,Non-critical,1
+M245,connector power variant 35,connector_power,85366990,unit,17.9,True,B,0.3450515911,Non-critical,1
+M246,connector power variant 36,connector_power,85366990,unit,22.6,True,C,0.6672738134,Bottleneck,1
+M247,connector power variant 37,connector_power,85366990,unit,21.6,False,C,0.5179906568,Bottleneck,3
+M248,connector power variant 38,connector_power,85366990,unit,24.7,False,C,0.2130672426,Non-critical,2
+M249,connector power variant 39,connector_power,85366990,unit,26.8,False,B,0.2527860552,Non-critical,3
+M250,connector power variant 40,connector_power,85366990,unit,19.4,False,C,0.2217174031,Non-critical,2
+M251,connector power variant 41,connector_power,85366990,unit,30,False,B,0.3882197637,Non-critical,2
+M252,connector power variant 42,connector_power,85366990,unit,25.4,False,C,0.3204918705,Non-critical,2
+M253,connector power variant 43,connector_power,85366990,unit,15.6,False,B,0.5279822084,Bottleneck,2
+M254,connector power variant 44,connector_power,85366990,unit,15.3,True,C,0.7144960356,Bottleneck,1
+M255,connector power variant 45,connector_power,85366990,unit,24.9,False,B,0.2931613419,Non-critical,3
+M256,connector power variant 46,connector_power,85366990,unit,23.7,False,B,0.4161432271,Non-critical,2
+M257,connector power variant 47,connector_power,85366990,unit,24.4,False,B,0.2148021751,Non-critical,2
+M258,connector power variant 48,connector_power,85366990,unit,24.8,True,C,0.3478293689,Non-critical,1
+M259,connector power variant 49,connector_power,85366990,unit,26.5,False,C,0.2423675225,Non-critical,2
+M260,connector power variant 50,connector_power,85366990,unit,31.7,False,B,0.1907635692,Non-critical,3
+M261,connector power variant 51,connector_power,85366990,unit,18.9,False,B,0.290751463,Non-critical,2
+M262,connector power variant 52,connector_power,85366990,unit,18.7,False,C,0.3493791648,Non-critical,2
+M263,connector power variant 53,connector_power,85366990,unit,19,False,B,0.4209726262,Non-critical,3
+M264,connector power variant 54,connector_power,85366990,unit,26.9,False,B,0.5247339289,Bottleneck,2
+M265,connector power variant 55,connector_power,85366990,unit,34.1,False,B,0.2735216663,Non-critical,3
+M266,connector power variant 56,connector_power,85366990,unit,22.4,True,C,0.3478293689,Non-critical,1
+M267,connector power variant 57,connector_power,85366990,unit,13.4,False,C,0.381764801,Non-critical,2
+M268,connector power variant 58,connector_power,85366990,unit,16.3,False,B,0.4858386195,Non-critical,3
+M269,connector power variant 59,connector_power,85366990,unit,20.3,False,B,0.2286836088,Non-critical,2
+M270,connector power variant 60,connector_power,85366990,unit,21.7,False,C,0.3823870554,Non-critical,3
+M271,connector hv shielded variant 01,connector_hv_shielded,85366910,unit,105.9,False,B,0.3751934474,Non-critical,3
+M272,connector hv shielded variant 02,connector_hv_shielded,85366910,unit,79.3,False,C,0.4097575614,Non-critical,2
+M273,connector hv shielded variant 03,connector_hv_shielded,85366910,unit,92.4,False,C,0.2825096741,Non-critical,2
+M274,connector hv shielded variant 04,connector_hv_shielded,85366910,unit,93,False,C,0.4928606279,Non-critical,2
+M275,connector hv shielded variant 05,connector_hv_shielded,85366910,unit,121.6,False,C,0.4811435555,Non-critical,2
+M276,connector hv shielded variant 06,connector_hv_shielded,85366910,unit,112.1,False,C,0.4264196103,Non-critical,2
+M277,connector hv shielded variant 07,connector_hv_shielded,85366910,unit,110.3,False,C,0.4567089769,Non-critical,2
+M278,connector hv shielded variant 08,connector_hv_shielded,85366910,unit,140.1,False,B,0.6232124185,Bottleneck,2
+M279,connector hv shielded variant 09,connector_hv_shielded,85366910,unit,130.6,False,B,0.5801817882,Bottleneck,2
+M280,connector hv shielded variant 10,connector_hv_shielded,85366910,unit,129.9,False,C,0.3058654719,Non-critical,3
+M281,connector hv shielded variant 11,connector_hv_shielded,85366910,unit,132.9,False,C,0.4570891199,Non-critical,2
+M282,connector hv shielded variant 12,connector_hv_shielded,85366910,unit,140,False,C,0.572203782,Bottleneck,3
+M283,connector hv shielded variant 13,connector_hv_shielded,85366910,unit,70.8,False,C,0.2991281998,Non-critical,3
+M284,connector hv shielded variant 14,connector_hv_shielded,85366910,unit,109.6,False,B,0.6262207555,Bottleneck,2
+M285,connector hv shielded variant 15,connector_hv_shielded,85366910,unit,69.6,False,C,0.4205249906,Non-critical,3
+M286,connector hv shielded variant 16,connector_hv_shielded,85366910,unit,121.1,False,C,0.2881726692,Non-critical,2
+M287,connector hv shielded variant 17,connector_hv_shielded,85366910,unit,119.9,False,C,0.4315301058,Non-critical,3
+M288,connector hv shielded variant 18,connector_hv_shielded,85366910,unit,155.8,False,B,0.4821073155,Non-critical,3
+M289,connector hv shielded variant 19,connector_hv_shielded,85366910,unit,161.5,False,C,0.6045052065,Bottleneck,2
+M290,connector hv shielded variant 20,connector_hv_shielded,85366910,unit,126.2,False,B,0.3936630558,Non-critical,3
+M291,connector hv shielded variant 21,connector_hv_shielded,85366910,unit,105.9,False,B,0.4979530225,Non-critical,3
+M292,connector hv shielded variant 22,connector_hv_shielded,85366910,unit,135.5,False,B,0.4775216221,Non-critical,3
+M293,connector hv shielded variant 23,connector_hv_shielded,85366910,unit,105.2,False,C,0.5999890486,Bottleneck,2
+M294,connector hv shielded variant 24,connector_hv_shielded,85366910,unit,120,False,B,0.5981039185,Bottleneck,2
+M295,connector hv shielded variant 25,connector_hv_shielded,85366910,unit,153.5,True,C,0.6936395997,Bottleneck,1
+M296,connector hv shielded variant 26,connector_hv_shielded,85366910,unit,104.4,False,B,0.2812561698,Non-critical,2
+M297,connector hv shielded variant 27,connector_hv_shielded,85366910,unit,146.8,False,C,0.5617740225,Bottleneck,2
+M298,connector hv shielded variant 28,connector_hv_shielded,85366910,unit,142.1,False,B,0.2907423399,Non-critical,2
+M299,connector hv shielded variant 29,connector_hv_shielded,85366910,unit,94.5,False,B,0.3775992404,Non-critical,3
+M300,connector hv shielded variant 30,connector_hv_shielded,85366910,unit,153.1,False,B,0.3595156576,Non-critical,3

@@ -1,2 +1,5 @@
 *.ipynb filter=nbstripout
 *.ipynb diff=ipynb
+dashboard/powerbi/pbip/** text eol=lf
+dashboard/powerbi/powerquery/*.pq text eol=lf
+dashboard/powerbi/themes/*.json text eol=lf
