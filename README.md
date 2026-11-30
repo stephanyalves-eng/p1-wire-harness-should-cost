@@ -59,7 +59,7 @@ Import duty rates are the reference TEC rates consulted on 2026-11-26 and are ap
 3. **Write the quarterly copper clause into strategic contracts.** Each quarter's price follows the previous quarter's average copper. In the 2016–2026 backtest it gave the best balance: budget drift of 1.7% within the year, and the supplier's margin never went negative.
 4. **Dual-source the single-source strategic items, preferring Mercosur plants.** Import exposure is what separates high-risk from low-risk items.
 
-The one-page memo for the procurement director is [reports/memo.md](reports/memo.md). The dashboard is a Power BI project in [dashboard/powerbi](dashboard/powerbi).
+The one-page memo for the procurement director is [reports/memo.md](reports/memo.md). The dashboard is [published in Power BI](https://app.powerbi.com/view?r=eyJrIjoiZmIwMGRjNWYtMWNiNC00ZjAwLTg4MmYtMzYyNTJhZDg3ODczIiwidCI6ImQ2OTBkMjc5LTMyY2YtNDFhMi04NGI5LTVjYWNmNWQxZTNkOSJ9&pageName=home).
 
 ## Result
 
@@ -122,7 +122,7 @@ A fixed annual price gives the buyer a certain budget and the lowest total cost,
 
 **Copper exposure.** With prices following copper through the cost tree, a 10% rise in copper adds USD 1.33 M to a year of spend (3.1%). Harnesses carry 84% of it, and power connectors are the most sensitive per dollar spent (4.0% of their spend). This is the risk the copper clause decides how to share ([src/gap.py](src/gap.py) `copper_exposure`).
 
-**Dashboard** ([dashboard/powerbi](dashboard/powerbi)). A Power BI project (PBIP) with Home, Spend, Market & Copper, Should-cost & Suppliers, Copper Clause and Methodology pages, generated from a model spec, a DAX file and a page spec. Every DAX measure was checked against the Python numbers in Power BI Desktop ([validation log](dashboard/powerbi/validation/VALIDATION_LOG.md)).
+**Dashboard** ([open it in Power BI](https://app.powerbi.com/view?r=eyJrIjoiZmIwMGRjNWYtMWNiNC00ZjAwLTg4MmYtMzYyNTJhZDg3ODczIiwidCI6ImQ2OTBkMjc5LTMyY2YtNDFhMi04NGI5LTVjYWNmNWQxZTNkOSJ9&pageName=home)). A Power BI report with Home, Spend, Market & Copper, Should-cost & Suppliers, Copper Clause and Methodology pages, generated from a model spec, a DAX file and a page spec. Every DAX measure was checked against the Python numbers in Power BI Desktop ([validation log](dashboard/powerbi/validation/VALIDATION_LOG.md)).
 
 ![Dashboard: Should-cost & Suppliers page](dashboard/powerbi/screenshots/04_should_cost.jpg)
 
@@ -174,7 +174,7 @@ python -m src.playbook              # writes reports/negotiation_playbook.md
 python -m src.export                # writes the dashboard tables to dashboard/data/*.csv
 ```
 
-The notebooks in [notebooks/](notebooks) read the same database. To open the dashboard, see [dashboard/powerbi/README.md](dashboard/powerbi/README.md).
+The notebooks in [notebooks/](notebooks) read the same database. The dashboard is viewed online ([link](https://app.powerbi.com/view?r=eyJrIjoiZmIwMGRjNWYtMWNiNC00ZjAwLTg4MmYtMzYyNTJhZDg3ODczIiwidCI6ImQ2OTBkMjc5LTMyY2YtNDFhMi04NGI5LTVjYWNmNWQxZTNkOSJ9&pageName=home)); its sources are in [dashboard/powerbi](dashboard/powerbi).
 
 Before committing:
 

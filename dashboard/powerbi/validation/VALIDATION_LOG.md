@@ -78,6 +78,6 @@ Slicer check: with Family set to Harness body, the page shows spend USD 17.8 M, 
 
 ## 2026-11-30: published to the Power BI Service
 
-The report and its semantic model were published from Power BI Desktop to the owner's **My workspace** as `P1ShouldCost`. Desktop confirmed "Success". The workspace is private, so there is no public link. Publishing to the web would expose the data to anyone, and it was not done.
+The report and its semantic model were published from Power BI Desktop to the owner's **My workspace** as `P1ShouldCost`. Desktop confirmed "Success". The owner then made it public with Publish to web. The link is in the README; anyone can open it without signing in.
 
 The published model holds the data from this refresh. Scheduled refresh is not set up, because the CSVs live on a local disk and that would need a gateway.
