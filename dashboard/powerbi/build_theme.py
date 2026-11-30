@@ -113,7 +113,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for fname, (name, font) in FONTS.items():
         (OUT / fname).write_text(
-            json.dumps(build(font, name, tokens), indent=2) + "\n", encoding="utf-8"
+            json.dumps(build(font, name, tokens), indent=2) + "\n", encoding="utf-8", newline="\n"
         )
     print(f"wrote {len(FONTS)} themes to {OUT}")
 
