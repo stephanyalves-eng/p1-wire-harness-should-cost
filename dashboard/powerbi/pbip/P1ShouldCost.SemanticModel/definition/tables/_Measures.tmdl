@@ -21,8 +21,8 @@ table _Measures
 		isHidden
 
 	measure 'Data Status' = ```
-			"Synthetic POs  |  Comex Stat and World Bank data  |  Last order "
-			    & FORMAT ( [Last Order Date], "d mmm yyyy" )
+			"Synthetic POs  |  Public market data  |  Last order "
+			    & FORMAT ( [Last Order Date], "mmm yyyy" )
 			```
 		displayFolder: Helpers
 
@@ -116,7 +116,7 @@ table _Measures
 		displayFolder: Should-cost
 
 	measure 'Flagged Suppliers' = ```
-			CALCULATE ( COUNTROWS ( Supplier ), Supplier[Flagged] = TRUE () )
+			CALCULATE ( DISTINCTCOUNT ( POLine[Supplier Id] ), Supplier[Flagged] = TRUE () ) + 0
 			```
 		formatString: #,0
 		displayFolder: Should-cost

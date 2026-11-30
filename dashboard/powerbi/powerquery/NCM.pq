@@ -3,7 +3,7 @@
 let
     Source = #table(
         type table [NCM = text, #"NCM Name" = text, #"NCM Order" = Int64.Type],
-        {{"85443000", "8544.30.00 harnesses", 1}, {"85366990", "8536.69.90 other connectors", 2}, {"85366910", "8536.69.10 shielded connectors", 3}}
+        {{"85443000", "Harnesses", 1}, {"85366990", "Other connectors", 2}, {"85366910", "Shielded connectors", 3}}
     )
 in
     Source

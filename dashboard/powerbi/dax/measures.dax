@@ -21,8 +21,8 @@ EOMONTH ( [Last Order Date], -12 ) + 1
 
 // MEASURE | name: Data Status | folder: Helpers | format: @
 Data Status =
-"Synthetic POs  |  Comex Stat and World Bank data  |  Last order "
-    & FORMAT ( [Last Order Date], "d mmm yyyy" )
+"Synthetic POs  |  Public market data  |  Last order "
+    & FORMAT ( [Last Order Date], "mmm yyyy" )
 
 // MEASURE | name: Selected Design | folder: Helpers | format: @
 Selected Design =
@@ -95,9 +95,10 @@ VAR Priced =
 RETURN
     SUMX ( FILTER ( Priced, DIVIDE ( [@spend], [@should] ) - 1 > 0.10 ), [@spend] - [@should] )
 
+// Flagged suppliers with orders in the current selection, so family and date filters apply.
 // MEASURE | name: Flagged Suppliers | folder: Should-cost | format: #,0
 Flagged Suppliers =
-CALCULATE ( COUNTROWS ( Supplier ), Supplier[Flagged] = TRUE () )
+CALCULATE ( DISTINCTCOUNT ( POLine[Supplier Id] ), Supplier[Flagged] = TRUE () ) + 0
 
 // MEASURE | name: Savings on Flagged % | folder: Should-cost | format: 0%
 Savings on Flagged % =

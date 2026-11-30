@@ -76,7 +76,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Copper (USD/t'"
+                  "Value": "'Copper latest (USD/t)'"
                 }
               }
             }

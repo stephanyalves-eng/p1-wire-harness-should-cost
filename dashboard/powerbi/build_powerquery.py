@@ -94,9 +94,9 @@ def build_table(t: dict) -> str:
         body = (
             "let\n    Source = #table(\n"
             '        type table [NCM = text, #"NCM Name" = text, #"NCM Order" = Int64.Type],\n'
-            '        {{"85443000", "8544.30.00 harnesses", 1}, '
-            '{"85366990", "8536.69.90 other connectors", 2}, '
-            '{"85366910", "8536.69.10 shielded connectors", 3}}\n    )\nin\n    Source\n'
+            '        {{"85443000", "Harnesses", 1}, '
+            '{"85366990", "Other connectors", 2}, '
+            '{"85366910", "Shielded connectors", 3}}\n    )\nin\n    Source\n'
         )
         return HEADER.format(table=name) + body
     if custom == "date_months":

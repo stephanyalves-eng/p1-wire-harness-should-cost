@@ -51,13 +51,27 @@ Notes:
 - **2026 HHI is a partial year:** the "latest year" in the HHI measures is 2026, which only covers January to October.
 - **Savings potential uses a fixed window:** it covers the last 12 calendar months of orders, Nov 2025 to Oct 2026, and ignores the Year slicer.
 
-## Pending: visual check
+## 2026-11-30: visual check and layout fixes (Power BI Desktop 2.160.1151.0)
 
-The pages have not been inspected on screen yet. Use `reference/DESIGN_QA_CHECKLIST.md`.
+All six pages were inspected on screen. The checklist results are in [../DESIGN_QA_CHECKLIST.md](../DESIGN_QA_CHECKLIST.md), and the screenshots are in [../screenshots](../screenshots).
 
-What to check:
+What was fixed, each one seen in Desktop first:
 
-- the header band and navigation on every page;
-- no clipped titles or overlapping visuals;
-- line charts with a series show one line per NCM or clause design;
-- the Home KPI cards show values.
+- **Status line:** it was truncated in its 400 px card. It now reads "Last order Oct 2026".
+- **Month axes:** the month line charts used the Year-Month text column, which gave a scroll bar and cut labels. They now use the Month date column, so the axis is continuous.
+- **Axis and legend titles:** removed, since each chart title already names the measure.
+- **NCM names:** shortened to Harnesses, Other connectors and Shielded connectors, so the legends fit.
+- **Bar charts:**
+  - Desktop keeps bars at least 20 px tall (`preferredCategoryWidth`), which left 8 bars behind a scroll bar. The value axis is gone, data labels carry the values, and the padding is tighter.
+  - Charts with 8 bars moved to the 216 px row.
+  - The two plant-country charts show the top 8 (Spend page) and the top 7 (Should-cost page).
+- **Market page:** the concentration table is wider.
+- **Spend page:** the materials table dropped a column so the spend values fit.
+- **Copper Clause page:** the clause price chart no longer starts at zero.
+- **Methodology page:** the text boxes are taller.
+- **Footer:** it was clipped at 10 pt in a 24 px strip; it is now 9 pt in 28 px.
+- **Flagged Suppliers measure:**
+  - It ignored the Family slicer, because it counted the Supplier dimension. It now counts flagged suppliers with orders in the selection.
+  - Checked: 4 overall, and 3 for Harness body (S006, S023, S027), equal to Python.
+
+Slicer check: with Family set to Harness body, the page shows spend USD 17.8 M, gap +3.5% and savings potential USD 99,250. Python gives 17,795,003, 3.47% and 99,250.11.

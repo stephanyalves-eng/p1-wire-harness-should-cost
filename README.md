@@ -124,6 +124,10 @@ A fixed annual price gives the buyer a certain budget and the lowest total cost,
 
 **Dashboard** ([dashboard/powerbi](dashboard/powerbi)). A Power BI project (PBIP) with Home, Spend, Market & Copper, Should-cost & Suppliers, Copper Clause and Methodology pages, generated from a model spec, a DAX file and a page spec. Every DAX measure was checked against the Python numbers in Power BI Desktop ([validation log](dashboard/powerbi/validation/VALIDATION_LOG.md)).
 
+![Dashboard: Should-cost & Suppliers page](dashboard/powerbi/screenshots/04_should_cost.jpg)
+
+More pages: [Home](dashboard/powerbi/screenshots/01_home.jpg), [Spend](dashboard/powerbi/screenshots/02_spend.jpg), [Market & Copper](dashboard/powerbi/screenshots/03_market.jpg), [Copper Clause](dashboard/powerbi/screenshots/05_clause.jpg), [Methodology](dashboard/powerbi/screenshots/06_methodology.jpg).
+
 Figures are regenerated from the database with `python -m src.figures`, in the colours and type of the Stephany Alves Design System (`src/brand.py`; IBM Plex Sans and Mono, with system fallbacks when they are not installed).
 
 ## Data

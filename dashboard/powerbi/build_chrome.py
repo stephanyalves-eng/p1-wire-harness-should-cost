@@ -223,7 +223,7 @@ def home_page() -> dict:
         _spec(
             "h_hero_title",
             "rich",
-            [20, 108, 610, 124],
+            [20, 108, 610, 80],
             paras=[[_t("What should a wire harness cost?", SERIF, "30pt", FOREST)]],
         )
     )
@@ -231,7 +231,7 @@ def home_page() -> dict:
         _spec(
             "h_hero_text",
             "rich",
-            [20, 236, 600, 66],
+            [20, 196, 600, 66],
             paras=[
                 [
                     _t(
@@ -341,7 +341,7 @@ def home_page() -> dict:
                 paras=[[_t(head, SANS, "9pt", FOREST, "bold")], [_t(text, SANS, "9pt", INK)]],
             )
         )
-    v.append(_spec("footer", "textbox", [20, 692, 1240, 24], text="footer"))
+    v.append(_spec("footer", "textbox", [20, 690, 1240, 28], text="footer"))
     return {
         "id": "home",
         "title": f"Home | {TITLE}",

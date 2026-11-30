@@ -3,9 +3,9 @@
   "name": "e14dee500a5de6931fd8",
   "position": {
     "x": 20,
-    "y": 692,
+    "y": 690,
     "z": 24,
-    "height": 24,
+    "height": 28,
     "width": 1240,
     "tabOrder": 1
   },
@@ -21,7 +21,7 @@
                   {
                     "value": "Synthetic purchase orders for portfolio demonstration; market data from Comex Stat (MDIC) and the World Bank Pink Sheet. Definitions: see the Methodology page.",
                     "textStyle": {
-                      "fontSize": "10pt",
+                      "fontSize": "9pt",
                       "fontWeight": "normal"
                     }
                   }
