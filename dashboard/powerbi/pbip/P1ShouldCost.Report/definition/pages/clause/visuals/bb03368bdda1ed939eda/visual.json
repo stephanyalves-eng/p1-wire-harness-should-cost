@@ -23,11 +23,11 @@
                       "Entity": "Date"
                     }
                   },
-                  "Property": "Year-Month"
+                  "Property": "Month"
                 }
               },
-              "queryRef": "Date.Year-Month",
-              "nativeQueryRef": "Year-Month",
+              "queryRef": "Date.Month",
+              "nativeQueryRef": "Month",
               "active": true
             }
           ]
@@ -73,19 +73,6 @@
     },
     "drillFilterOtherVisuals": true,
     "objects": {
-      "valueAxis": [
-        {
-          "properties": {
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -100,6 +87,32 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

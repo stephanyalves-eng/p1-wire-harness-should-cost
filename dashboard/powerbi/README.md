@@ -2,6 +2,12 @@
 
 A Power BI project with six pages: Home, Spend, Market & Copper, Should-cost & Suppliers, Copper Clause and Methodology. It follows the SDL standard layout (`LAYOUT_STANDARD.md`) and the Stephany Alves Design System (`tokens.json`). Everything in `pbip/` is generated, and nothing is edited by hand.
 
+![Home](screenshots/01_home.jpg)
+![Spend Overview](screenshots/02_spend.jpg)
+![Market & Copper](screenshots/03_market.jpg)
+![Should-cost & Suppliers](screenshots/04_should_cost.jpg)
+![Copper Clause Backtest](screenshots/05_clause.jpg)
+
 ## Open it
 
 1. Export the data with `python -m src.export`. This writes `dashboard/data/*.csv`.
@@ -14,6 +20,8 @@ A Power BI project with six pages: Home, Spend, Market & Copper, Should-cost & S
 3. Open `C:\temp\p1-pbip\P1ShouldCost.pbip` in Power BI Desktop and click Refresh.
 
 You can also open the committed `pbip/P1ShouldCost.pbip`. Then set the `DataRoot` parameter (Transform data > Edit parameters) to your `dashboard/data` folder and refresh.
+
+A copy is published to the author's Power BI Service workspace (private, no scheduled refresh).
 
 ## Change it
 
@@ -31,4 +39,4 @@ You can also open the committed `pbip/P1ShouldCost.pbip`. Then set the `DataRoot
 - the layout bounds and overlaps;
 - that the committed `pbip/` matches a fresh build.
 
-The DAX was checked against Python in Power BI Desktop. The results are in `validation/VALIDATION_LOG.md`.
+The DAX was checked against Python in Power BI Desktop, and the pages were inspected on screen. The results are in `validation/VALIDATION_LOG.md` and `DESIGN_QA_CHECKLIST.md`.

@@ -23,11 +23,11 @@
                       "Entity": "Date"
                     }
                   },
-                  "Property": "Year-Month"
+                  "Property": "Month"
                 }
               },
-              "queryRef": "Date.Year-Month",
-              "nativeQueryRef": "Year-Month",
+              "queryRef": "Date.Month",
+              "nativeQueryRef": "Month",
               "active": true
             }
           ]
@@ -87,6 +87,32 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

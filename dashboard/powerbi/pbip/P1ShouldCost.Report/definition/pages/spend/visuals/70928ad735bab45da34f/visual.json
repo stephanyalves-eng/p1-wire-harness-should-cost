@@ -45,34 +45,6 @@
             },
             {
               "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Material"
-                    }
-                  },
-                  "Property": "ABC Class"
-                }
-              },
-              "queryRef": "Material.ABC Class",
-              "nativeQueryRef": "ABC Class"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Material"
-                    }
-                  },
-                  "Property": "Kraljic Quadrant"
-                }
-              },
-              "queryRef": "Material.Kraljic Quadrant",
-              "nativeQueryRef": "Kraljic Quadrant"
-            },
-            {
-              "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {

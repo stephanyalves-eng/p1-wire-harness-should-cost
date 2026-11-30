@@ -3,9 +3,9 @@
   "name": "9bbe5677a23ec80517b5",
   "position": {
     "x": 20,
-    "y": 394,
+    "y": 424,
     "z": 13,
-    "height": 290,
+    "height": 260,
     "width": 1240,
     "tabOrder": 2
   },
@@ -42,7 +42,7 @@
                   {
                     "value": "The purchasing data is synthetic, so the gaps show how the method works, not real supplier performance.",
                     "textStyle": {
-                      "fontSize": "13pt",
+                      "fontSize": "12pt",
                       "fontWeight": "normal"
                     }
                   }
@@ -63,7 +63,7 @@
                   {
                     "value": "Premises marked 'to verify' in the README (copper grams per family, labour minutes and rates) come from public sources and are not supplier quotes.",
                     "textStyle": {
-                      "fontSize": "13pt",
+                      "fontSize": "12pt",
                       "fontWeight": "normal"
                     }
                   }
@@ -84,7 +84,7 @@
                   {
                     "value": "The should-cost underestimates high-wage plants, where labour weighs more: S006 is flagged but is a likely false positive.",
                     "textStyle": {
-                      "fontSize": "13pt",
+                      "fontSize": "12pt",
                       "fontWeight": "normal"
                     }
                   }
@@ -105,7 +105,7 @@
                   {
                     "value": "Import prices mix product grades inside one NCM code, so they are a benchmark range, not a quote.",
                     "textStyle": {
-                      "fontSize": "13pt",
+                      "fontSize": "12pt",
                       "fontWeight": "normal"
                     }
                   }

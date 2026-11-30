@@ -278,7 +278,8 @@ def _textbox(v: dict, footer: str) -> dict:
             }
         )
         paras.append({"textRuns": [{"value": " ", "textStyle": {"fontSize": "6pt"}}]})
-    size = {"footer": "10pt", "title": "18pt"}.get(v["id"], "13pt")
+    # 9 pt footer: at 10 pt Desktop clipped its descenders in the 24 px strip
+    size = {"footer": "9pt", "title": "18pt"}.get(v["id"], "12pt")
     weight = "normal"
     style_extra = {}
     if v["id"] == "title":  # sits on the dark header band
@@ -369,6 +370,19 @@ def visual_json(
         container["title"] = [{"properties": props}]
     if v.get("alt"):
         container["general"] = [{"properties": {"altText": _lit(v["alt"])}}]
+    if kind == "clusteredBarChart":
+        # tighter padding: with Desktop's 20 px minimum bar height the default padding cost
+        # the eighth bar in a 204 px visual
+        container["padding"] = [
+            {
+                "properties": {
+                    "top": _lit(2),
+                    "bottom": _lit(0),
+                    "left": _lit(8),
+                    "right": _lit(8),
+                }
+            }
+        ]
     if kind == "card":
         if vtype == "card":  # a multi-row card needs its row labels
             objects["categoryLabels"] = [{"properties": {"show": _lit(False)}}]
@@ -421,11 +435,28 @@ def visual_json(
                 }
             }
         ]
-    if kind in ("lineChart", "stackedColumnChart") and v["columns"][0] == "Date[Year-Month]":
-        # the axis is named by the chart title; fewer, smaller month labels
-        objects["categoryAxis"] = [
-            {"properties": {"showAxisTitle": _lit(False), "fontSize": _lit(9)}}
-        ]
+    if kind in ("lineChart", "stackedColumnChart", "clusteredBarChart"):
+        # the chart title names the measure and the category, so axis and legend titles only
+        # take space (checked in Desktop: they truncated labels and forced scroll bars)
+        cat = {"showAxisTitle": _lit(False)}
+        if v["columns"][0] == "Date[Month]" or kind == "clusteredBarChart":
+            # smaller labels: Desktop picks readable date ticks, and bar charts fit 8-10 bars
+            # without a scroll bar
+            cat["fontSize"] = _lit(9)
+        if kind == "clusteredBarChart":
+            # Desktop's minimum bar height is 20 px, so 8 bars only fit without a scroll bar
+            # once the value axis is gone; data labels on the bars carry the values instead
+            cat["preferredCategoryWidth"] = _lit(20)
+            cat["innerPadding"] = _lit(20)
+            cat["maxMarginFactor"] = _lit(40)  # room for "Harness instrument panel"
+        objects["categoryAxis"] = [{"properties": cat}]
+        value = objects.setdefault("valueAxis", [{"properties": {}}])[0]["properties"]
+        value["showAxisTitle"] = _lit(False)
+        if len(v["columns"]) > 1:
+            objects["legend"] = [{"properties": {"showTitle": _lit(False)}}]
+        if kind == "clusteredBarChart":
+            value["show"] = _lit(False)
+            objects["labels"] = [{"properties": {"show": _lit(True), "fontSize": _lit(9)}}]
     visual: dict = {
         "visualType": vtype,
         "query": _query(v, kind),
