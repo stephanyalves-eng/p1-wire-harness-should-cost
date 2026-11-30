@@ -1,0 +1,39 @@
+relationship 8505a2f0-2260-5da6-ba7d-00569cb7c8fd
+	fromColumn: POLine.'Material Id'
+	toColumn: Material.'Material Id'
+
+relationship 746fe871-2e55-50ed-b9db-37489fa32388
+	fromColumn: POLine.'Supplier Id'
+	toColumn: Supplier.'Supplier Id'
+
+relationship 761798f9-c816-5624-aeb0-c05486399eb8
+	fromColumn: POLine.Month
+	toColumn: Date.Month
+
+relationship a85411f7-5098-566b-8bbe-5f508f1ca1b6
+	fromColumn: Material.NCM
+	toColumn: NCM.NCM
+
+relationship da6de654-8b52-53cc-abeb-21f777c72873
+	fromColumn: Market.Month
+	toColumn: Date.Month
+
+relationship 67069e8a-a963-572f-b6d3-b31ac596fcc0
+	fromColumn: Market.NCM
+	toColumn: NCM.NCM
+
+relationship 2273e65e-29a7-5b50-b08b-4a0eab52484a
+	fromColumn: MarketHHI.NCM
+	toColumn: NCM.NCM
+
+relationship 884ec3b5-cfec-58a1-908a-229e8fc8dcf8
+	fromColumn: Copper.Month
+	toColumn: Date.Month
+
+relationship c826adc8-0995-5988-a2c2-f54d781876e1
+	fromColumn: ClausePrice.Month
+	toColumn: Date.Month
+
+relationship 45738b44-8fc6-58f2-8f3c-9aa5a93dd6fc
+	fromColumn: ClausePrice.Design
+	toColumn: ClauseDesign.Design

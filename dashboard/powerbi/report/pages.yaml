@@ -1,0 +1,116 @@
+# P1 Should-cost: report page and visual specification. Source of the generated report pages.
+#
+# build_pages.py turns this file into the PBIR pages in pbip/P1ShouldCost.Report; the Home page
+# comes from build_chrome.py. Layout is checked statically (bounds, overlaps, fields exist, alt
+# text) by tests/test_powerbi.py.
+#
+# Canvas 1280 x 720 (16:9), 20 px margins (SDL standard layout, see LAYOUT_STANDARD.md):
+#   title band y 0-56 | navigation y 58-88 | slicers y 100-158 | KPI row y 164-242
+#   primary y 252-456 | secondary y 468-684 | footer y 692-716
+# Extra keys the generator understands: top_n and order_by (top-N visual filter and sorting),
+# visual_filter ("Measure = value"), title_measure, tooltip_measures, and zero_baseline: false
+# (line charts whose values can be negative). A second column on a line chart is its series.
+canvas: {width: 1280, height: 720}
+footer_text: "Synthetic purchase orders for portfolio demonstration; market data from Comex Stat (MDIC) and the World Bank Pink Sheet. Definitions: see the Methodology page."
+
+pages:
+  - id: spend
+    title: Spend Overview
+    question: Where does the money go, and how concentrated is it?
+    decisions: [Pick the families and suppliers to cost first]
+    visuals:
+      - {id: title, type: textbox, text: Spend Overview, pos: [0, 0, 1280, 56]}
+      - {id: status, type: card, title: Data status, measures: [Data Status], pos: [860, 58, 400, 30], alt: Data status line with the date of the last purchase order}
+      - {id: f_year, type: slicer, title: Year, columns: ["Date[Year]"], mode: dropdown, pos: [20, 100, 240, 58], alt: Year slicer}
+      - {id: f_family, type: slicer, title: Family, columns: ["Material[Family]"], mode: dropdown, pos: [272, 100, 240, 58], alt: Material family slicer}
+      - {id: f_plant, type: slicer, title: Plant country, columns: ["Supplier[Plant Country]"], mode: dropdown, pos: [524, 100, 240, 58], alt: Supplier plant country slicer}
+      - {id: f_abc, type: slicer, title: ABC class, columns: ["Material[ABC Class]"], mode: dropdown, pos: [776, 100, 240, 58], alt: ABC class slicer}
+      - {id: f_quadrant, type: slicer, title: Kraljic quadrant, columns: ["Material[Kraljic Quadrant]"], mode: dropdown, pos: [1028, 100, 232, 58], alt: Kraljic quadrant slicer}
+      - {id: k_spend, type: card, title: Spend, measures: [Spend], pos: [20, 164, 238, 78], alt: Total spend in US dollars}
+      - {id: k_lines, type: card, title: PO lines, measures: [PO Lines], pos: [270, 164, 238, 78], alt: Number of purchase order lines}
+      - {id: k_suppliers, type: card, title: Active suppliers, measures: [Active Suppliers], pos: [520, 164, 238, 78], alt: Number of suppliers with orders}
+      - {id: k_classa, type: card, title: Class A share of spend, measures: [Class A Spend %], pos: [770, 164, 238, 78], alt: Share of spend on class A materials}
+      - {id: k_single, type: card, title: Single-source share of spend, measures: [Single-Source Spend %], pos: [1020, 164, 238, 78], alt: Share of spend on materials with one supplier}
+      - {id: p_trend, type: lineChart, title: Spend by month, columns: ["Date[Year-Month]"], measures: [Spend], tooltip_measures: [PO Lines, Active Suppliers], pos: [20, 252, 620, 204], alt: Line chart of monthly spend}
+      - {id: p_family, type: clusteredBarChart, title: Spend by family, columns: ["Material[Family]"], measures: [Spend], order_by: Spend, tooltip_measures: [Materials Bought, Class A Spend %], pos: [652, 252, 608, 204], alt: Bar chart of spend by material family}
+      - {id: s_quadrant, type: clusteredBarChart, title: Spend by Kraljic quadrant, columns: ["Material[Kraljic Quadrant]"], measures: [Spend], order_by: Spend, tooltip_measures: [Materials Bought], pos: [20, 468, 400, 216], alt: Bar chart of spend by Kraljic quadrant}
+      - {id: s_plant, type: clusteredBarChart, title: Spend by plant country, columns: ["Supplier[Plant Country]"], measures: [Spend], order_by: Spend, tooltip_measures: [Active Suppliers], pos: [432, 468, 400, 216], alt: Bar chart of spend by supplier plant country}
+      - {id: s_table, type: tableEx, title: Top 10 materials by spend, columns: ["Material[Material Id]", "Material[Family]", "Material[ABC Class]", "Material[Kraljic Quadrant]"], measures: [Spend], top_n: 10, order_by: Spend, pos: [844, 468, 416, 216], alt: Table of the ten materials with the highest spend}
+      - {id: footer, type: textbox, text: footer, pos: [20, 692, 1240, 24]}
+
+  - id: market
+    title: Market & Copper
+    question: What does the import market pay, and how concentrated are the origins?
+    decisions: [Set market benchmarks for each NCM, Check origin concentration before resourcing]
+    visuals:
+      - {id: title, type: textbox, text: Market & Copper, pos: [0, 0, 1280, 56]}
+      - {id: status, type: card, title: Data status, measures: [Data Status], pos: [860, 58, 400, 30], alt: Data status line}
+      - {id: f_ncm, type: slicer, title: NCM, columns: ["NCM[NCM Name]"], mode: dropdown, pos: [20, 100, 240, 58], alt: NCM code slicer}
+      - {id: f_year, type: slicer, title: Year, columns: ["Date[Year]"], mode: dropdown, pos: [272, 100, 240, 58], alt: Year slicer}
+      - {id: f_origin, type: slicer, title: Origin country, columns: ["Market[Origin Country]"], mode: dropdown, pos: [524, 100, 240, 58], alt: Import origin country slicer}
+      - {id: k_fob, type: card, title: Imports (FOB), measures: [Import FOB USD], pos: [20, 164, 238, 78], alt: Brazilian import value FOB in US dollars}
+      - {id: k_kg, type: card, title: Imports (net kg), measures: [Import kg], pos: [270, 164, 238, 78], alt: Brazilian import net mass in kilograms}
+      - {id: k_price, type: card, title: Implied price (USD/kg), measures: [Implied USD per kg], pos: [520, 164, 238, 78], alt: Import value divided by net mass}
+      - {id: k_hhi, type: card, title: Origin HHI (latest year), measures: [Latest HHI], pos: [770, 164, 238, 78], alt: Herfindahl index of import origins in the latest year}
+      - {id: k_copper, type: card, title: Copper (USD/t, latest month), measures: [Copper Latest], pos: [1020, 164, 238, 78], alt: Latest monthly LME copper price}
+      - {id: p_price, type: lineChart, title: Implied import price by month (USD/kg), columns: ["Date[Year-Month]", "NCM[NCM Name]"], measures: [Implied USD per kg], tooltip_measures: [Import FOB USD, Import kg], pos: [20, 252, 620, 204], alt: Line chart of the implied import price per kilogram for each NCM}
+      - {id: p_copper, type: lineChart, title: Copper price by month (USD/t), columns: ["Date[Year-Month]"], measures: [Copper USD per t], pos: [652, 252, 608, 204], alt: Line chart of the monthly copper price}
+      - {id: s_origin, type: clusteredBarChart, title: Imports by origin (top 8), columns: ["Market[Origin Country]"], measures: [Import FOB USD], top_n: 8, order_by: Import FOB USD, tooltip_measures: [Implied USD per kg], pos: [20, 468, 400, 216], alt: Bar chart of import value by origin country}
+      - {id: s_hhi, type: lineChart, title: Origin concentration (HHI) by year, columns: ["MarketHHI[Year]", "NCM[NCM Name]"], measures: [Avg HHI], pos: [432, 468, 400, 216], alt: Line chart of the yearly Herfindahl index of import origins for each NCM}
+      - {id: s_table, type: tableEx, title: Concentration in the latest year, columns: ["NCM[NCM Name]"], measures: [Latest HHI, Top Origin, Top Origin Share], pos: [844, 468, 416, 216], alt: Table of the latest origin concentration and top origin for each NCM}
+      - {id: footer, type: textbox, text: footer, pos: [20, 692, 1240, 24]}
+
+  - id: should_cost
+    title: Should-cost & Suppliers
+    question: Which suppliers price above should-cost, and how much could be saved?
+    decisions: [Choose suppliers to negotiate with, Ask outliers for a cost breakdown]
+    visuals:
+      - {id: title, type: textbox, text: Should-cost & Suppliers, pos: [0, 0, 1280, 56]}
+      - {id: status, type: card, title: Data status, measures: [Data Status], pos: [860, 58, 400, 30], alt: Data status line}
+      - {id: f_family, type: slicer, title: Family, columns: ["Material[Family]"], mode: dropdown, pos: [20, 100, 240, 58], alt: Material family slicer}
+      - {id: f_plant, type: slicer, title: Plant country, columns: ["Supplier[Plant Country]"], mode: dropdown, pos: [272, 100, 240, 58], alt: Supplier plant country slicer}
+      - {id: f_tier, type: slicer, title: Risk tier, columns: ["Supplier[Risk Tier]"], mode: dropdown, pos: [524, 100, 240, 58], alt: Supplier risk tier slicer}
+      - {id: f_flagged, type: slicer, title: Flagged, columns: ["Supplier[Flagged]"], mode: dropdown, pos: [776, 100, 240, 58], alt: Slicer for suppliers flagged as outliers}
+      - {id: k_spend, type: card, title: Spend, measures: [Spend], pos: [20, 164, 238, 78], alt: Total spend in US dollars}
+      - {id: k_should, type: card, title: Should-cost spend, measures: [Should Spend], pos: [270, 164, 238, 78], alt: Spend at should-cost prices}
+      - {id: k_gap, type: card, title: Gap over should-cost, measures: [Gap %], pos: [520, 164, 238, 78], alt: Spend-weighted gap of paid prices over should-cost}
+      - {id: k_savings, type: card, title: Savings potential (12 months), measures: [Savings Potential], pos: [770, 164, 238, 78], alt: Last 12 months of spend above should-cost for pairs above the 10 percent bar}
+      - {id: k_flagged, type: card, title: Flagged suppliers, measures: [Flagged Suppliers], pos: [1020, 164, 238, 78], alt: Number of suppliers above 10 percent and two robust standard deviations}
+      - {id: p_scatter, type: scatterChart, title: Spend versus gap by supplier, columns: ["Supplier[Supplier Id]"], measures: [Spend, Gap %], tooltip_measures: [Savings Potential, Avg TCO Uplift], pos: [20, 252, 720, 204], alt: Scatter of spend against the gap over should-cost for each supplier}
+      - {id: p_family, type: clusteredBarChart, title: Gap over should-cost by family, columns: ["Material[Family]"], measures: [Gap %], order_by: Gap %, tooltip_measures: [Spend, Savings Potential], pos: [752, 252, 508, 204], alt: Bar chart of the spend-weighted gap by material family}
+      - {id: s_table, type: tableEx, title: Suppliers with the largest gap, columns: ["Supplier[Supplier Id]", "Supplier[Plant Country]", "Supplier[HQ Country]", "Supplier[Flagged]"], measures: [Gap %, Savings Potential, Avg TCO Uplift], top_n: 10, order_by: Gap %, pos: [20, 468, 820, 216], alt: Table of the ten suppliers with the largest gap over should-cost}
+      - {id: s_plant, type: clusteredBarChart, title: Gap by plant country, columns: ["Supplier[Plant Country]"], measures: [Gap %], order_by: Gap %, tooltip_measures: [Spend, Active Suppliers], pos: [852, 468, 408, 216], alt: Bar chart of the spend-weighted gap by supplier plant country}
+      - {id: footer, type: textbox, text: footer, pos: [20, 692, 1240, 24]}
+
+  - id: clause
+    title: Copper Clause Backtest
+    question: Which copper price clause keeps the budget steady without squeezing the supplier?
+    decisions: [Choose the copper clause for the harness contract]
+    visuals:
+      - {id: title, type: textbox, text: Copper Clause Backtest, pos: [0, 0, 1280, 56]}
+      - {id: status, type: card, title: Data status, measures: [Data Status], pos: [860, 58, 400, 30], alt: Data status line}
+      - {id: f_design, type: slicer, title: Clause design, columns: ["ClauseDesign[Design]"], mode: dropdown, pos: [20, 100, 240, 58], alt: Clause design slicer}
+      - {id: f_year, type: slicer, title: Year, columns: ["Date[Year]"], mode: dropdown, pos: [272, 100, 240, 58], alt: Year slicer}
+      - {id: a_design, type: card, title: Selected design, measures: [Selected Design], pos: [524, 100, 736, 58], alt: Name of the selected clause design}
+      - {id: k_budget, type: card, title: Budget deviation, measures: [Budget Deviation], pos: [20, 164, 238, 78], alt: Mean absolute deviation of the paid price from the January price}
+      - {id: k_jump, type: card, title: Largest monthly price jump, measures: [Max Monthly Jump], pos: [270, 164, 238, 78], alt: Largest month-on-month price change}
+      - {id: k_changes, type: card, title: Price changes, measures: [Price Changes], pos: [520, 164, 238, 78], alt: Number of months in which the price changed}
+      - {id: k_margin_sd, type: card, title: Supplier margin spread (SD), measures: [Margin SD], pos: [770, 164, 238, 78], alt: Standard deviation of the supplier margin}
+      - {id: k_margin_min, type: card, title: Lowest supplier margin, measures: [Margin Min], pos: [1020, 164, 238, 78], alt: Lowest monthly supplier margin}
+      - {id: p_price, type: lineChart, title: Harness price by clause design (USD), columns: ["Date[Year-Month]", "ClauseDesign[Design]"], measures: [Clause Price], pos: [20, 252, 620, 204], alt: Line chart of the monthly harness price under each clause design}
+      - {id: p_margin, type: lineChart, title: Supplier margin by clause design, columns: ["Date[Year-Month]", "ClauseDesign[Design]"], measures: [Clause Supplier Margin], zero_baseline: false, pos: [652, 252, 608, 204], alt: Line chart of the monthly supplier margin under each clause design}
+      - {id: s_table, type: tableEx, title: Backtest metrics by design, columns: ["ClauseDesign[Design]"], measures: [Budget Deviation, Max Monthly Jump, Price Changes, Paid vs Monthly, Margin SD, Margin Min], order_by: Budget Deviation, pos: [20, 468, 820, 216], alt: Table of the backtest metrics for each clause design}
+      - {id: s_copper, type: lineChart, title: Copper price by month (USD/t), columns: ["Date[Year-Month]"], measures: [Copper USD per t], pos: [852, 468, 408, 216], alt: Line chart of the monthly copper price}
+      - {id: footer, type: textbox, text: footer, pos: [20, 692, 1240, 24]}
+
+  - id: methodology
+    title: Methodology
+    question: How are should-cost, gaps and the clause metrics defined, and what are the limits?
+    decisions: []
+    visuals:
+      - {id: title, type: textbox, text: Methodology, pos: [0, 0, 1280, 56]}
+      - {id: status, type: card, title: Data status, measures: [Data Status], pos: [860, 58, 400, 30], alt: Data status line}
+      - {id: m_data, type: textbox, heading: Data and should-cost, text: "Purchase orders, suppliers and materials are synthetic (src/generate). Market data is real: Brazilian imports by NCM and origin from Comex Stat, and the monthly LME copper price from the World Bank Pink Sheet.\nShould-cost is built bottom-up for each material: copper mass (plus 5% scrap) times the copper price lagged 3 months, other materials, labour minutes times the plant country's hourly rate, overhead of 15% on labour, then SG&A (8%) and margin (8%). Landed cost adds freight and import duty (src/should_cost.py).", pos: [20, 104, 610, 282]}
+      - {id: m_kpi, type: textbox, heading: Definitions, text: "Gap: spend over should-cost spend, minus one, weighted by spend.\nFlagged supplier: gap above 10% and more than two robust standard deviations (MAD) above the median supplier.\nSavings potential: spend above should-cost in the last 12 months of orders, for material-supplier pairs with a gap above 10%. It ignores the Year slicer.\nClause metrics: budget deviation is the mean absolute gap between the paid price and the January price of the same year; margin spread is the standard deviation of the supplier margin (src/clause.py).", pos: [650, 104, 610, 282]}
+      - {id: m_limits, type: textbox, heading: Limitations, text: "The purchasing data is synthetic, so the gaps show how the method works, not real supplier performance.\nPremises marked 'to verify' in the README (copper grams per family, labour minutes and rates) come from public sources and are not supplier quotes.\nThe should-cost underestimates high-wage plants, where labour weighs more: S006 is flagged but is a likely false positive.\nImport prices mix product grades inside one NCM code, so they are a benchmark range, not a quote.", pos: [20, 394, 1240, 290]}
+      - {id: footer, type: textbox, text: footer, pos: [20, 692, 1240, 24]}

@@ -6,3 +6,4 @@ jupyter
 ruff
 nbstripout
 pytest
+pyyaml>=6.0

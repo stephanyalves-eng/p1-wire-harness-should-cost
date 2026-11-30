@@ -18,6 +18,7 @@ from src.db import DEFAULT_DB, ROOT, connect, create_schema
 from src.should_cost import BY_FAMILY
 
 OUT_DIR = ROOT / "dashboard" / "data"
+DASHBOARD_START = pd.Timestamp("2015-01-01")
 TABLES = (
     "fact_po_lines",
     "dim_material",
@@ -111,7 +112,8 @@ def build(con: duckdb.DuckDBPyConnection) -> dict[str, pd.DataFrame]:
         "dim_supplier": suppliers,
         "market_monthly": con.execute("SELECT * FROM market_monthly").df(),
         "market_hhi": con.execute("SELECT * FROM v_market_hhi").df(),
-        "copper_monthly": copper,
+        # the dashboard's month table starts in 2015 (the clause backtest needs a lead-in for 2016)
+        "copper_monthly": copper[pd.to_datetime(copper["month"]) >= DASHBOARD_START],
         "clause_prices": prices,
         "clause_metrics": metrics,
     }
@@ -122,7 +124,8 @@ def write(tables: dict[str, pd.DataFrame], out_dir: Path = OUT_DIR) -> list[Path
     paths = []
     for name, frame in tables.items():
         path = out_dir / f"{name}.csv"
-        frame.to_csv(path, index=False, float_format="%.6g", date_format="%Y-%m-%d")
+        # 10 significant digits: enough for Power BI totals to match Python to the cent
+        frame.to_csv(path, index=False, float_format="%.10g", date_format="%Y-%m-%d")
         paths.append(path)
     return paths
 

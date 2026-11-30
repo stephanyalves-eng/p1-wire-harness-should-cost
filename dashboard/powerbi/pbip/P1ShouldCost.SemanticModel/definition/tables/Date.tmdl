@@ -1,0 +1,45 @@
+table Date
+	dataCategory: Time
+
+	column Month
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Month
+
+	column Year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Month Number
+
+	column 'Year-Month'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year-Month
+
+	hierarchy Calendar
+		level Year
+			column: Year
+		level 'Year-Month'
+			column: 'Year-Month'
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Months = List.Generate(() => #date(2015, 1, 1), each _ <= #date(2026, 12, 1), each Date.AddMonths(_, 1)),
+				    Source = Table.FromList(Months, Splitter.SplitByNothing(), {"Month"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Month", type date}}),
+				    Year = Table.AddColumn(Typed, "Year", each Date.Year([Month]), Int64.Type),
+				    MonthNumber = Table.AddColumn(Year, "Month Number", each Date.Month([Month]), Int64.Type),
+				    YearMonth = Table.AddColumn(MonthNumber, "Year-Month", each Date.ToText([Month], "yyyy-MM"), type text)
+				in
+				    YearMonth

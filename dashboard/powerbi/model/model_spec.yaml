@@ -1,0 +1,160 @@
+# P1 Should-cost: Power BI semantic model specification.
+#
+# Source of the generated Power Query scripts (build_powerquery.py) and TMDL (build_tmdl.py).
+# Every table loads one CSV written by `python -m src.export` into dashboard/data, except the two
+# static tables (Date, NCM) built in Power Query. Statically checked by tests/test_powerbi.py
+# (columns exist in the CSVs, relationship keys resolve and are unique on the one side, DAX
+# references exist).
+#
+# Star schema: dimensions Date (month grain), NCM, Material, Supplier, ClauseDesign; facts POLine,
+# Market, MarketHHI, Copper, ClausePrice. All relationships many-to-one, single direction.
+model:
+  name: P1 Should-cost
+  culture: en-US
+  data_root_parameter: DataRoot      # absolute path of dashboard/data
+  measures_table: _Measures
+  synthetic_notice: "Synthetic purchase orders; market data from Comex Stat and the World Bank Pink Sheet."
+
+tables:
+  - name: Date
+    kind: dimension
+    custom: date_months
+    mark_as_date_table: Month
+    columns:
+      - {name: Month,        type: date, key: true, derived: true}
+      - {name: Year,         type: int,  derived: true}
+      - {name: Month Number, type: int,  derived: true}
+      - {name: Year-Month,   type: text, derived: true}
+
+  - name: NCM
+    kind: dimension
+    custom: ncm_static
+    columns:
+      - {name: NCM,       type: text, key: true, derived: true, hidden: true}
+      - {name: NCM Name,  type: text, derived: true, sort_by: NCM Order}
+      - {name: NCM Order, type: int,  derived: true, hidden: true}
+
+  - name: Material
+    kind: dimension
+    file: dim_material
+    columns:
+      - {source: material_id,       name: Material Id,     type: text, key: true}
+      - {source: description,       name: Description,     type: text}
+      - {source: family,            name: Family,          type: text, label: true}
+      - {source: ncm,               name: NCM,             type: text, hidden: true}
+      - {source: unit_of_measure,   name: Unit,            type: text}
+      - {source: copper_g_per_unit, name: Copper g,        type: decimal}
+      - {source: single_source,     name: Single Source,   type: bool}
+      - {source: abc_class,         name: ABC Class,       type: text}
+      - {source: supply_risk,       name: Supply Risk,     type: decimal}
+      - {source: quadrant,          name: Kraljic Quadrant, type: text}
+      - {source: suppliers,         name: Supplier Count,  type: int}
+
+  - name: Supplier
+    kind: dimension
+    file: dim_supplier
+    columns:
+      - {source: supplier_id,    name: Supplier Id,    type: text, key: true}
+      - {source: name,           name: Supplier Name,  type: text}
+      - {source: country,        name: Plant Country,  type: text}
+      - {source: hq_country,     name: HQ Country,     type: text}
+      - {source: lead_time_days, name: Lead Time Days, type: int}
+      - {source: ppm,            name: PPM,            type: decimal}
+      - {source: gap,            name: Supplier Gap,   type: decimal}
+      - {source: z,              name: Robust Z,       type: decimal}
+      - {source: flagged,        name: Flagged,        type: bool}
+      - {source: risk_score,     name: Risk Score,     type: decimal}
+      - {source: tier,           name: Risk Tier,      type: text}
+      - {source: tco_uplift,     name: TCO Uplift,     type: decimal}
+
+  - name: ClauseDesign
+    kind: dimension
+    file: clause_metrics
+    columns:
+      - {source: design,           name: Design,           type: text, key: true}
+      - {source: budget_deviation, name: Budget Deviation, type: decimal}
+      - {source: max_jump,         name: Max Jump,         type: decimal}
+      - {source: price_changes,    name: Price Changes,    type: int}
+      - {source: paid_vs_monthly,  name: Paid vs Monthly,  type: decimal}
+      - {source: margin_mean,      name: Margin Mean,      type: decimal}
+      - {source: margin_sd,        name: Margin SD,        type: decimal}
+      - {source: margin_min,       name: Margin Min,       type: decimal}
+
+  - name: POLine
+    kind: fact
+    file: fact_po_lines
+    grain: purchase order line
+    columns:
+      - {source: po_id,            name: PO Id,            type: text}
+      - {source: po_line,          name: PO Line,          type: int}
+      - {source: order_date,       name: Order Date,       type: date}
+      - {source: month,            name: Month,            type: date, hidden: true}
+      - {source: material_id,      name: Material Id,      type: text, hidden: true}
+      - {source: supplier_id,      name: Supplier Id,      type: text, hidden: true}
+      - {source: qty,              name: Qty,              type: decimal}
+      - {source: unit_price_usd,   name: Unit Price USD,   type: decimal}
+      - {source: spend_usd,        name: Spend USD,        type: decimal}
+      - {source: should_cost_usd,  name: Should Cost USD,  type: decimal}
+      - {source: should_spend_usd, name: Should Spend USD, type: decimal}
+      - {source: gap,              name: Line Gap,         type: decimal}
+
+  - name: Market
+    kind: fact
+    file: market_monthly
+    grain: month x NCM x origin country
+    columns:
+      - {source: month,    name: Month,          type: date, hidden: true}
+      - {source: ncm,      name: NCM,            type: text, hidden: true}
+      - {source: country,  name: Origin Country, type: text}
+      - {source: usd_fob,  name: FOB USD,        type: decimal}
+      - {source: kg_net,   name: Net kg,         type: decimal}
+      - {source: qty_stat, name: Statistical Qty, type: decimal}
+
+  - name: MarketHHI
+    kind: fact
+    file: market_hhi
+    grain: NCM x year
+    columns:
+      - {source: ncm,         name: NCM,         type: text, hidden: true}
+      - {source: year,        name: Year,        type: int}
+      - {source: hhi,         name: HHI,         type: decimal}
+      - {source: origins,     name: Origins,     type: int}
+      - {source: top_country, name: Top Country, type: text}
+      - {source: top_share,   name: Top Share,   type: decimal}
+
+  - name: Copper
+    kind: fact
+    file: copper_monthly
+    grain: month
+    columns:
+      - {source: month,        name: Month,        type: date, hidden: true}
+      - {source: copper_usd_t, name: Copper USD t, type: decimal}
+
+  - name: ClausePrice
+    kind: fact
+    file: clause_prices
+    grain: month x clause design
+    columns:
+      - {source: month,           name: Month,           type: date, hidden: true}
+      - {source: design,          name: Design,          type: text, hidden: true}
+      - {source: price_usd,       name: Price USD,       type: decimal}
+      - {source: supplier_margin, name: Supplier Margin, type: decimal}
+
+# from (many side) -> to (one side). All single-direction, many-to-one.
+relationships:
+  - {from: POLine.Material Id,  to: Material.Material Id}
+  - {from: POLine.Supplier Id,  to: Supplier.Supplier Id}
+  - {from: POLine.Month,        to: Date.Month}
+  - {from: Material.NCM,        to: NCM.NCM}
+  - {from: Market.Month,        to: Date.Month}
+  - {from: Market.NCM,          to: NCM.NCM}
+  - {from: MarketHHI.NCM,       to: NCM.NCM}
+  - {from: Copper.Month,        to: Date.Month}
+  - {from: ClausePrice.Month,   to: Date.Month}
+  - {from: ClausePrice.Design,  to: ClauseDesign.Design}
+
+hierarchies:
+  - {table: Date, name: Calendar, levels: [Year, Year-Month]}
+
+# Not loaded: quotes (the quote gaps are in notebook 04) and fx_daily (prices are already in USD).
+excluded_sources: [quotes, fx_daily]
