@@ -21,6 +21,8 @@ A Power BI project with six pages: Home, Spend, Market & Copper, Should-cost & S
 
 You can also open the committed `pbip/P1ShouldCost.pbip`. Then set the `DataRoot` parameter (Transform data > Edit parameters) to your `dashboard/data` folder and refresh.
 
+A copy is published to the author's Power BI Service workspace (private, no scheduled refresh).
+
 ## Change it
 
 | To change | Edit, then run |
