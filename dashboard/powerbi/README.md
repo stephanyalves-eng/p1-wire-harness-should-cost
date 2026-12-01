@@ -10,6 +10,8 @@ The dashboard has six pages: Home, Spend, Market & Copper, Should-cost & Supplie
 ![Should-cost & Suppliers](screenshots/04_should_cost.jpg)
 ![Copper Clause Backtest](screenshots/05_clause.jpg)
 
+The Home page photo was supplied by the author. `build_hero.py` prepares it from `assets/source/harness-hero.webp`.
+
 ## How it is built
 
 The Power BI file is not distributed: the link above is the way to see it. This folder holds the sources it is generated from, and nothing in the report is edited by hand.

@@ -26,6 +26,11 @@ This is the SDL standard checklist (`reference/DESIGN_QA_CHECKLIST.md`), run on 
 - [x] The KPI row is aligned on the four pages that have one.
 - [ ] Contrast was not recomputed for P1. The theme is the SDL theme with the same tokens.
 
+## Home page (redesign, 2026-12-01)
+- [x] The harness photo sits as a band under the header. The title and summary over its darkened top-left corner do not touch the coil, connectors or harness (checked on screen).
+- [x] The photo uses only the brand's Deep Forest for the darkening, and no new colour is added.
+- [x] The KPI cards and page cards share the 20 px margins. Nothing is clipped, and the scroll indicator on the title is gone.
+
 ## Navigation
 - [x] The Home page is first. Its card buttons open the intended pages (checked: the Should-cost card).
 - [x] The Home button in the header returns to Home (checked from the Methodology page).
