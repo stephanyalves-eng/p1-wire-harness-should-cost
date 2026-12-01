@@ -81,3 +81,17 @@ Slicer check: with Family set to Harness body, the page shows spend USD 17.8 M, 
 The report and its semantic model were published from Power BI Desktop to the owner's **My workspace** as `P1ShouldCost`. Desktop confirmed "Success". The owner then made it public with Publish to web. The link is in the README; anyone can open it without signing in.
 
 The published model holds the data from this refresh. Scheduled refresh is not set up, because the CSVs live on a local disk and that would need a gateway.
+
+## 2026-12-01: Home page redesign with the harness photo
+
+The Home page now opens with the author's photo of a copper coil, terminals, connectors and a wrapped harness. It sits as a band under the header, and the question and one-line summary are written over it. Below the photo come four KPI cards, five light page cards and the data sources. The capability icons and the "Navigate the analysis" heading were removed because they repeated the page cards.
+
+- **Image preparation:** `build_hero.py` crops the source to the band's proportion, saves it at twice the size and darkens its top-left corner toward Deep Forest, where the photo has a light spot. That keeps the Ivory title readable.
+- **Checked in Power BI Desktop:**
+  - the title, the summary and the photo's objects do not overlap;
+  - the KPIs show the validated values ($85M, +4.3%, $567K, 4);
+  - nothing is clipped.
+  - Two earlier versions were corrected on screen:
+    - the summary ran into the connectors, so it is now one line;
+    - the title box was too short for 30 pt, so the label above it was dropped.
+- **Republished** to the Service, replacing the same report and model. The Publish to web link is unchanged, and it shows the new Home.
