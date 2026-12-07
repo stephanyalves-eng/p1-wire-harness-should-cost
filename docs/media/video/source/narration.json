@@ -1,0 +1,115 @@
+{
+  "title": "Wire Harness Should-Cost | Signal & Structure",
+  "voice_note": "Each scene is one narration take (narration/scene_<id>.mp3 with character timings); each cue is one subtitle. 'caption' overrides the subtitle text. 'hold' adds seconds at the end of a scene.",
+  "scenes": [
+    {
+      "id": "problem",
+      "cues": [
+        {
+          "id": "01",
+          "text": "Wire harness prices move with copper, currency and supplier concentration."
+        },
+        {
+          "id": "02",
+          "text": "Without a cost reference, an inflated quote goes unnoticed."
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "cues": [
+        {
+          "id": "03",
+          "text": "This project builds one for a fictional automaker."
+        },
+        {
+          "id": "04",
+          "text": "Its purchase orders are synthetic, with three overpriced suppliers planted."
+        },
+        {
+          "id": "05",
+          "text": "Copper and import prices are public data."
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "cues": [
+        {
+          "id": "06",
+          "text": "A bottom-up cost tree, calibrated on import prices, is compared with every order."
+        },
+        {
+          "id": "07",
+          "text": "Four copper clauses are backtested from 2016 to 2026."
+        }
+      ]
+    },
+    {
+      "id": "demo",
+      "cues": [
+        {
+          "id": "08",
+          "text": "The Power BI report breaks the gap down by supplier."
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "id": "findings",
+      "cues": [
+        {
+          "id": "09",
+          "text": "Paid prices run four point three percent above should-cost.",
+          "caption": "Paid prices run 4.3% above should-cost."
+        },
+        {
+          "id": "10",
+          "text": "Four suppliers stand out, including all three planted ones."
+        },
+        {
+          "id": "11",
+          "text": "Closing the largest gaps would be worth about five hundred seventy thousand dollars a year.",
+          "caption": "Closing the largest gaps would be worth about $570K a year."
+        }
+      ]
+    },
+    {
+      "id": "copper",
+      "cues": [
+        {
+          "id": "12",
+          "text": "A ten percent copper rise adds about one point three million dollars a year.",
+          "caption": "A 10% copper rise adds about $1.3M a year."
+        },
+        {
+          "id": "13",
+          "text": "A quarterly clause splits that risk, with no negative supplier margin since 2016."
+        }
+      ]
+    },
+    {
+      "id": "negotiate",
+      "cues": [
+        {
+          "id": "14",
+          "text": "The playbook then sets a target for each flagged supplier."
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "cues": [
+        {
+          "id": "15",
+          "text": "Wire Harness Should-Cost. Signal and Structure.",
+          "caption": "Wire Harness Should-Cost. Signal & Structure."
+        },
+        {
+          "id": "16",
+          "text": "Purchasing data is synthetic. Market data is public."
+        }
+      ]
+    }
+  ]
+}
