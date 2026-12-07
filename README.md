@@ -2,6 +2,12 @@
 
 Technical design and backlog map: [docs/BLUEPRINT.md](docs/BLUEPRINT.md).
 
+## Video walkthrough
+
+[![Video walkthrough: What should a wire harness cost?](docs/media/video/wire-harness-should-cost-portfolio-thumbnail.png)](docs/media/video/wire-harness-should-cost-portfolio.mp4)
+
+A 75-second narrated walkthrough of the problem, method, Power BI report, findings and negotiation playbook ([MP4](docs/media/video/wire-harness-should-cost-portfolio.mp4), English subtitles in [SRT](docs/media/video/wire-harness-should-cost-portfolio.en.srt) and [VTT](docs/media/video/wire-harness-should-cost-portfolio.en.vtt)). The script, with the source of every figure, is in [docs/media/video](docs/media/video/wire-harness-should-cost-portfolio-script.md).
+
 ## Business question
 
 What target price and sourcing strategy should a fictional automaker use for wire harnesses and connectors, and which copper price-adjustment clause minimizes total risk for both buyer and supplier?
